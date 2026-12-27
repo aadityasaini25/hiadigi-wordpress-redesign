@@ -1,0 +1,26 @@
+{
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/search-engine-optimization-image/",
+   "destination": "/wp-content/uploads/2024/08/Search-Engine-Optimization.png",
+   "permanent": false
+  },
+  {
+   "source": "/website-development-image/",
+   "destination": "/wp-content/uploads/2024/08/Website-Development.png",
+   "permanent": false
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
+  }
+ ]
+}

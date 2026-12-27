@@ -1,0 +1,4 @@
+#!/bin/sh
+# Local dev server: http://localhost:8088
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT/wordpress" && exec "$ROOT/.tools/php/php" -d memory_limit=512M -d hard_timeout=0 -d upload_max_filesize=64M -d post_max_size=64M -S localhost:8088 "$ROOT/bin/router.php"

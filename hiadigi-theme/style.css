@@ -1,0 +1,14 @@
+/*
+Theme Name:   HiaDigi
+Theme URI:    https://hiadigi.com/
+Description:  HiaDigi child theme for Hello Elementor. Design system, header, footer and HiaDigi Elementor widgets. All page content stays editable in Elementor; site-wide details (contact, social, tracking) live in Appearance → Customize → HiaDigi.
+Author:       HiaDigi Marketing Pvt. Ltd.
+Template:     hello-elementor
+Version:      1.0.0
+Requires at least: 6.5
+Requires PHP: 8.0
+License:      GPL-2.0-or-later
+Text Domain:  hiadigi
+*/
+
+/* Styles live in assets/css/main.css (enqueued by inc/setup.php). */

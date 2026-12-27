@@ -1,0 +1,434 @@
+[
+ {
+  "url": "https://hiadigi.com/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "8",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/faq/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "2",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/privacy-policy/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/terms-condition/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/our-portfolio/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/free-consultation/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/flipbooks/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/talk-with-us/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "3",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/woodlands/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/jurong-east/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/search-engine-optimization/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/google-ads/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/content-writing/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/graphic-design/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/website-development/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/social-media-marketing/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/intelligent-automation-solutions/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "3",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/digital-flipbooks/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/sydney/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/brisbane/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/adelaide/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/refund-cancellation-policy/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/perth/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/melbourne/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/dubai/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/india/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/singapore/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/contacts/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "2",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/ang-mo-kio/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/bukit-batoks/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/al-ain/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/about-us/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "5",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/abu-dhabi/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/sharjah/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/ajman/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/tampines/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/delhi/",
+  "status": 200,
+  "title_match": true,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/layouts/header-simple-panda/",
+  "status": 404,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 0,
+  "live_h1": "0",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/layouts/main-header-panda/",
+  "status": 404,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 0,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/layouts/main-footer-panda/",
+  "status": 404,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 0,
+  "live_h1": "0",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/portfolio/",
+  "status": 200,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/portfolio/all-the-ads/",
+  "status": 200,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/services/",
+  "status": 200,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/portfolio_group/digital-marketing/",
+  "status": 200,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/portfolio_group/search-engine-optimization/",
+  "status": 200,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/portfolio_group/social-media-marketing/",
+  "status": 200,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/portfolio_group/web-development/",
+  "status": 200,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ },
+ {
+  "url": "https://hiadigi.com/portfolio_group/website-development/",
+  "status": 200,
+  "title_match": false,
+  "desc_match": true,
+  "h1": 1,
+  "live_h1": "1",
+  "imgs_no_alt": 0
+ }
+]

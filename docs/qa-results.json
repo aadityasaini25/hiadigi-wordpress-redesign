@@ -1,0 +1,1300 @@
+[
+ {
+  "viewport": "1440x900",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/talk-with-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/free-consultation/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/faq/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "faq": true,
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/flipbooks/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/google-ads/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/tampines/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/dubai/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/india/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/delhi/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/privacy-policy/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/portfolio/quick-ads/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/?s=seo",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1440x900",
+  "path": "/nope/",
+  "errors": [
+   "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8088/nope/"
+  ],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "390x844",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/talk-with-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/free-consultation/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/faq/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/flipbooks/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/google-ads/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/tampines/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/dubai/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/india/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/delhi/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/privacy-policy/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/portfolio/quick-ads/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/?s=seo",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "390x844",
+  "path": "/nope/",
+  "errors": [
+   "LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8088/nope/"
+  ],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1920x1080",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1920x1080",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1920x1080",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1920x1080",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1920x1080",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1920x1080",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1280x800",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1280x800",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "dropdown": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1280x800",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1280x800",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1024x768",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1024x768",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1024x768",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1024x768",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "1024x768",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "1024x768",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "768x1024",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "768x1024",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "768x1024",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "768x1024",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "768x1024",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "768x1024",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "430x932",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "430x932",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "430x932",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "430x932",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "430x932",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "430x932",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "375x667",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "375x667",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "375x667",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "375x667",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "375x667",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "375x667",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {}
+ },
+ {
+  "viewport": "320x640",
+  "path": "/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "services": true,
+   "workTabs": true,
+   "faq": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "320x640",
+  "path": "/about-us/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "320x640",
+  "path": "/contacts/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "320x640",
+  "path": "/our-portfolio/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "filters": true,
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "320x640",
+  "path": "/search-engine-optimization/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ },
+ {
+  "viewport": "320x640",
+  "path": "/singapore/",
+  "errors": [],
+  "overflow": 0,
+  "offenders": [],
+  "h1": 1,
+  "imgsNoAlt": 0,
+  "unnamedControls": 0,
+  "lang": "en-US",
+  "skip": true,
+  "interactions": {
+   "mobileMenu": true,
+   "mobileMenuEsc": true,
+   "clock": true
+  }
+ }
+]

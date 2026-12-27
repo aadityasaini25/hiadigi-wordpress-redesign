@@ -1,0 +1,8 @@
+1440x900 /nope/ errors=LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8088/nope/
+checks: 20 with issues: 1
+interactions pass/fail: {'services': [1, 0], 'workTabs': [1, 0], 'faq': [2, 0], 'dropdown': [5, 0], 'clock': [5, 0], 'filters': [2, 0]}
+390x844 /nope/ errors=LOG Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8088/nope/
+checks: 20 with issues: 1
+interactions pass/fail: {'services': [2, 0], 'workTabs': [1, 0], 'faq': [4, 0], 'mobileMenu': [20, 0], 'mobileMenuEsc': [20, 0], 'clock': [20, 0], 'filters': [2, 0]}
+checks: 42 with issues: 0
+interactions pass/fail: {'services': [7, 0], 'workTabs': [7, 0], 'faq': [7, 0], 'dropdown': [6, 0], 'clock': [24, 0], 'filters': [7, 0], 'mobileMenu': [18, 0], 'mobileMenuEsc': [18, 0]}

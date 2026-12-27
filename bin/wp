@@ -1,0 +1,4 @@
+#!/bin/sh
+# WP-CLI using the project's portable PHP
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+exec "$ROOT/.tools/php/php" -d memory_limit=1024M "$ROOT/.tools/wp-cli.phar" --path="$ROOT/wordpress" "$@"
