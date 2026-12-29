@@ -32,6 +32,10 @@ class HD_Hero extends HD_Widget {
 		$this->text( 'btn2_label', __( 'Secondary button', 'hiadigi' ), '' );
 		$this->url( 'btn2_link', __( 'Secondary link', 'hiadigi' ) );
 		$this->image( 'bg', __( 'Background image (shown in greyscale)', 'hiadigi' ) );
+		$this->toggle( 'video_on', __( 'Background video', 'hiadigi' ) );
+		$this->add_control( 'video', array( 'label' => __( 'Video (MP4, muted loop)', 'hiadigi' ), 'type' => \Elementor\Controls_Manager::MEDIA, 'media_types' => array( 'video' ), 'default' => array( 'url' => HD_URI . '/assets/video/hero-1440.mp4' ), 'condition' => array( 'video_on' => 'yes' ) ) );
+		$this->add_control( 'video_mobile', array( 'label' => __( 'Smaller version for phones and regular screens (optional MP4)', 'hiadigi' ), 'type' => \Elementor\Controls_Manager::MEDIA, 'media_types' => array( 'video' ), 'default' => array( 'url' => HD_URI . '/assets/video/hero-1080.mp4' ), 'condition' => array( 'video_on' => 'yes' ) ) );
+		$this->add_control( 'video_poster', array( 'label' => __( 'Still frame shown while it loads', 'hiadigi' ), 'type' => \Elementor\Controls_Manager::MEDIA, 'default' => array( 'url' => HD_URI . '/assets/video/hero-poster.webp' ), 'condition' => array( 'video_on' => 'yes' ) ) );
 		$this->text( 'hint', __( 'Interaction hint (desktop)', 'hiadigi' ), __( 'Move to explore · click to send a ripple', 'hiadigi' ) );
 		$this->end_controls_section();
 
@@ -46,8 +50,20 @@ class HD_Hero extends HD_Widget {
 		$s = $this->get_settings_for_display();
 		?>
 		<section class="hero" data-theme="dark" data-hero>
-			<div class="hero__bg">
-				<?php echo hd_img( $s['bg'] ?? '', 'full', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => '', 'sizes' => '100vw' ) ); // phpcs:ignore ?>
+			<?php
+			$hd_vid = 'yes' === ( $s['video_on'] ?? 'yes' ) ? (string) ( $s['video']['url'] ?? '' ) : '';
+			?>
+			<div class="hero__bg<?php echo $hd_vid ? ' hero__bg--video' : ''; ?>">
+				<?php if ( $hd_vid ) : ?>
+					<?php
+					$hd_vid_m  = (string) ( $s['video_mobile']['url'] ?? '' );
+					$hd_poster = (string) ( $s['video_poster']['url'] ?? '' );
+					?>
+					<?php // Source is set by main.js (phone or desktop file; skipped for reduced motion / data saver), so the still frame shows first. ?>
+					<video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video data-src="<?php echo esc_url( $hd_vid ); ?>"<?php echo $hd_vid_m ? ' data-src-mobile="' . esc_url( $hd_vid_m ) . '"' : ''; ?><?php echo $hd_poster ? ' poster="' . esc_url( $hd_poster ) . '"' : ''; ?>></video>
+				<?php else : ?>
+					<?php echo hd_img( $s['bg'] ?? '', 'full', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => '', 'sizes' => '100vw' ) ); // phpcs:ignore ?>
+				<?php endif; ?>
 				<div class="hero__shade"></div>
 			</div>
 			<div class="hero__ripples" aria-hidden="true"></div>
