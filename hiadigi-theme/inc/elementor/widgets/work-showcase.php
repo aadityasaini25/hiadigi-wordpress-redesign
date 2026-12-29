@@ -1,11 +1,15 @@
 <?php
 /**
- * Portfolio showcase (dark): project tabs + large image panel. Pulls Portfolio entries.
+ * Portfolio showcase (dark): a moving strip of client sites on phone screens,
+ * then the project index (pulls Portfolio entries).
  *
  * @package HiaDigi
  */
 
 defined( 'ABSPATH' ) || exit;
+
+use Elementor\Controls_Manager;
+use Elementor\Repeater;
 
 class HD_Work_Showcase extends HD_Widget {
 
@@ -24,12 +28,100 @@ class HD_Work_Showcase extends HD_Widget {
 	protected function register_controls() {
 		$this->head_controls();
 		$this->start_controls_section( 'q', array( 'label' => __( 'Projects', 'hiadigi' ) ) );
-		$this->help( 'q_help', __( 'Projects come from Portfolio (wp-admin → Portfolio). Order follows the "Order" field, then newest first.', 'hiadigi' ) );
+		$this->toggle( 'show_index', __( 'Show the project list', 'hiadigi' ), '' );
+		$this->help( 'q_help', __( 'The list is used on the Portfolio page; the home page shows only the phone strip. Projects come from Portfolio (wp-admin → Portfolio). Order follows the "Order" field, then newest first.', 'hiadigi' ) );
 		$this->number( 'count', __( 'Number of projects', 'hiadigi' ), 6, 2, 8 );
 		$this->text( 'ids', __( 'Specific project IDs (optional, comma separated)', 'hiadigi' ), '' );
 		$this->text( 'view_label', __( 'Project button label', 'hiadigi' ), __( 'View project', 'hiadigi' ) );
 		$this->end_controls_section();
+
+		$this->start_controls_section( 'screens_s', array( 'label' => __( 'Live sites (phone screens)', 'hiadigi' ) ) );
+		$this->toggle( 'show_screens', __( 'Show the moving strip', 'hiadigi' ) );
+		$this->help( 'screens_help', __( 'Phone screenshots of client websites, 440 px wide. A taller image (a long strip of the page, up to about 440 × 2500 px) scrolls inside the phone on hover.', 'hiadigi' ) );
+		$r = new Repeater();
+		$r->add_control( 'name', array( 'label' => __( 'Client', 'hiadigi' ), 'type' => Controls_Manager::TEXT ) );
+		$r->add_control( 'location', array( 'label' => __( 'Location', 'hiadigi' ), 'type' => Controls_Manager::TEXT ) );
+		$r->add_control( 'service', array( 'label' => __( 'What we did (e.g. SEO, Web Development)', 'hiadigi' ), 'type' => Controls_Manager::TEXT ) );
+		$r->add_control( 'image', array( 'label' => __( 'Phone screenshot', 'hiadigi' ), 'type' => Controls_Manager::MEDIA ) );
+		$this->repeater( 'screens', __( 'Sites', 'hiadigi' ), $r, self::default_screens(), '{{{ name }}}' );
+		$this->end_controls_section();
 		$this->anchor_control();
+	}
+
+	/** Client sites shipped with the theme (screenshots in assets/img/sites). */
+	public static function default_screens(): array {
+		$sites = array(
+			array( 'Ozcoolers', 'Australia', 'SEO', 'ozcoolers' ),
+			array( 'Innovative Aviation', 'India', 'Social Media Marketing', 'innovative-aviation' ),
+			array( 'Printouts', 'Dubai', 'Social Media Marketing', 'printouts' ),
+			array( 'Pciservices', 'Canada', 'Social Media Marketing', 'pciservices' ),
+			array( 'Kritva Technologies', 'India', 'Web Development', 'kritva' ),
+			array( 'Digiwiz', 'India', 'Web Development', 'digiwiz' ),
+			array( 'Gaeevents', 'Dubai', 'Digital Marketing', 'gaeevents' ),
+			array( 'Hotelonlinegroup', 'Norway', 'Digital Marketing', 'hotelonlinegroup' ),
+			array( 'Dr. Maj. Sharad Shrivastava', 'India', 'Web Development', 'drsharad' ),
+		);
+		return array_map(
+			static function ( $s ) {
+				return array(
+					'name'     => $s[0],
+					'location' => $s[1],
+					'service'  => $s[2],
+					'image'    => array( 'id' => '', 'url' => HD_URI . '/assets/img/sites/' . $s[3] . '.webp' ),
+				);
+			},
+			$sites
+		);
+	}
+
+	/** width/height attributes for a screenshot shipped in the theme (tall ones scroll on hover). */
+	private static function dims( string $url ): string {
+		static $cache = array();
+		if ( ! isset( $cache[ $url ] ) ) {
+			$cache[ $url ] = ' width="440" height="840"';
+			if ( 0 === strpos( $url, HD_URI . '/' ) ) {
+				$size = @getimagesize( HD_DIR . substr( $url, strlen( HD_URI ) ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+				if ( $size ) {
+					$cache[ $url ] = ' width="' . (int) $size[0] . '" height="' . (int) $size[1] . '"';
+				}
+			}
+		}
+		return $cache[ $url ];
+	}
+
+	/** Phone status bar: signal bars + battery. */
+	const STATUS_ICONS = '<svg class="sitecard__icons" viewBox="0 0 34 10" fill="currentColor" aria-hidden="true" focusable="false"><rect x="0" y="6" width="2" height="4" rx=".5"/><rect x="3" y="4" width="2" height="6" rx=".5"/><rect x="6" y="2" width="2" height="8" rx=".5"/><rect x="9" y="0" width="2" height="10" rx=".5"/><rect x="15.5" y=".5" width="16" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="17" y="2" width="11" height="6" rx="1.2"/><rect x="32.3" y="3.2" width="1.4" height="3.6" rx=".6" fill-opacity=".5"/></svg>';
+
+	/** "Location / Service" line under the client name. */
+	private static function meta( string $loc, string $svc ): string {
+		$loc = trim( $loc );
+		$svc = trim( $svc );
+		if ( '' === $loc && '' === $svc ) {
+			return '';
+		}
+		return '<span class="sitecard__meta mono">'
+			. ( '' !== $loc ? '<span class="sitecard__loc">' . esc_html( $loc ) . '</span>' : '' )
+			. ( '' !== $svc ? '<span class="sitecard__svc">' . esc_html( $svc ) . '</span>' : '' )
+			. '</span>';
+	}
+
+	/** One phone card. $copy = the duplicate set that makes the loop seamless (hidden from assistive tech). */
+	private function screen( array $row, int $i, bool $copy ): string {
+		$alt  = $copy ? '' : sprintf( /* translators: %s: client name */ __( '%s website on a phone', 'hiadigi' ), $row['name'] );
+		$img  = ! empty( $row['image']['id'] )
+			? hd_img( (int) $row['image']['id'], 'large', array( 'alt' => $alt, 'sizes' => '(min-width: 1025px) 14rem, 9rem' ) )
+			: '<img src="' . esc_url( $row['image']['url'] ?? '' ) . '" alt="' . esc_attr( $alt ) . '"' . self::dims( (string) ( $row['image']['url'] ?? '' ) ) . ' loading="lazy" decoding="async">';
+		$tilt = array( -2, 1.5, -1, 2, -1.5, 1 );
+		$lift = array( 0, 14, -6, 10, -12, 4 );
+		$in   = '<span class="sitecard__frame"><span class="sitecard__screen">'
+			. '<span class="sitecard__bar" aria-hidden="true"><span class="sitecard__time" data-clock data-local></span>' . self::STATUS_ICONS . '</span>'
+			. '<span class="sitecard__view">' . $img . '</span>'
+			. '<span class="sitecard__home" aria-hidden="true"></span>'
+			. '</span></span>'
+			. '<figcaption class="sitecard__cap"><span class="sitecard__name">' . esc_html( $row['name'] ) . '</span>'
+			. self::meta( (string) ( $row['location'] ?? '' ), (string) ( $row['service'] ?? '' ) ) . '</figcaption>';
+		// Display only (no link out): hover, focus or tap scrolls the page inside the phone.
+		return '<figure class="sitecard" style="--tilt:' . $tilt[ $i % 6 ] . 'deg;--lift:' . $lift[ $i % 6 ] . 'px"' . ( $copy ? ' aria-hidden="true"' : ' tabindex="0"' ) . '>' . $in . '</figure>';
 	}
 
 	protected function render() {
@@ -40,73 +132,58 @@ class HD_Work_Showcase extends HD_Widget {
 			$args['post__in'] = $ids;
 			$args['orderby']  = 'post__in';
 		}
-		$posts = get_posts( $args );
+		$posts = 'yes' === ( $s['show_index'] ?? '' ) ? get_posts( $args ) : array();
 		$this->open( 'sec sec--work', 'dark' );
 		echo '<div class="container">';
 		$this->render_head( $s, 'ghost' );
+		$screens = 'yes' === ( $s['show_screens'] ?? 'yes' ) ? array_values( array_filter( (array) ( $s['screens'] ?? array() ), static function ( $r ) { return ! empty( $r['image']['url'] ) || ! empty( $r['image']['id'] ); } ) ) : array();
+		if ( $screens ) {
+			echo '</div>';
+			echo '<div class="phones" data-reveal="fade" style="--n:' . count( $screens ) . '"><div class="phones__track">';
+			foreach ( array( false, true ) as $copy ) {
+				echo '<div class="phones__set"' . ( $copy ? ' aria-hidden="true"' : '' ) . '>';
+				foreach ( $screens as $i => $row ) {
+					echo $this->screen( $row, $i, $copy ); // phpcs:ignore
+				}
+				echo '</div>';
+			}
+			echo '</div></div>';
+			echo '<div class="container">';
+		}
 		if ( ! $posts ) {
-			$this->editor_notice( __( 'No portfolio projects found.', 'hiadigi' ) );
+			if ( 'yes' === ( $s['show_index'] ?? '' ) ) {
+				$this->editor_notice( __( 'No portfolio projects found.', 'hiadigi' ) );
+			}
 			echo '</div></section>';
 			return;
 		}
-		$uid = 'work-' . $this->get_id();
+		$items = array();
+		foreach ( $posts as $p ) {
+			list( $name, $country ) = hd_split_country( get_the_title( $p ) );
+			$cats                   = get_the_terms( $p, 'cpt_portfolio_group' );
+			$items[]                = array(
+				'post'    => $p,
+				'name'    => $name,
+				'country' => $country ?: __( 'Client project', 'hiadigi' ),
+				'service' => $cats && ! is_wp_error( $cats ) ? $cats[0]->name : '',
+				'link'    => hd_portfolio_link( $p->ID ),
+			);
+		}
 		?>
-		<div class="work" data-tabs>
-			<div class="work__tabs" role="tablist" style="--n:<?php echo (int) count( $posts ); ?>" data-reveal>
-				<?php
-				foreach ( $posts as $i => $p ) :
-					list( $name, $country ) = hd_split_country( get_the_title( $p ) );
-					$cats                   = get_the_terms( $p, 'cpt_portfolio_group' );
-					$cat                    = $cats && ! is_wp_error( $cats ) ? $cats[0]->name : '';
-					?>
-					<button class="work__tab<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" role="tab" id="<?php echo esc_attr( $uid . '-t' . $i ); ?>" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $uid . '-p' . $i ); ?>" tabindex="<?php echo 0 === $i ? '0' : '-1'; ?>">
-						<span class="work__thumb"><?php echo get_the_post_thumbnail( $p, 'thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) ); ?></span>
-						<span class="work__tab-text"><strong><?php echo esc_html( $name ); ?></strong><span class="mono"><?php echo esc_html( $country ?: $cat ); ?></span></span>
-					</button>
+		<div class="pindex" data-pindex>
+			<ol class="pindex__list" data-reveal>
+				<?php foreach ( $items as $i => $it ) : ?>
+					<li class="pindex__item">
+						<a class="pindex__row" href="<?php echo esc_url( $it['link'] ); ?>" data-index="<?php echo (int) $i; ?>">
+							<span class="pindex__num mono"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+							<span class="pindex__thumb" aria-hidden="true"><?php echo get_the_post_thumbnail( $it['post'], 'hd-card', array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(min-width: 1025px) 7rem, 4rem' ) ); ?></span>
+							<span class="pindex__name"><?php echo esc_html( $it['name'] ); ?></span>
+							<span class="pindex__meta mono"><span class="pindex__country"><?php echo esc_html( $it['country'] ); ?></span><?php if ( $it['service'] ) : ?><span class="pindex__svc"><?php echo esc_html( $it['service'] ); ?></span><?php endif; ?></span>
+							<span class="pindex__go" aria-hidden="true"><?php echo hd_icon( 'arrow-up-right' ); // phpcs:ignore ?></span>
+						</a>
+					</li>
 				<?php endforeach; ?>
-			</div>
-			<div class="work__panels">
-				<?php
-				foreach ( $posts as $i => $p ) :
-					list( $name, $country ) = hd_split_country( get_the_title( $p ) );
-					$cats                   = get_the_terms( $p, 'cpt_portfolio_group' );
-					$cats                   = $cats && ! is_wp_error( $cats ) ? $cats : array();
-					$cat                    = $cats ? $cats[0]->name : '';
-					$link                   = hd_portfolio_link( $p->ID );
-					$exc                    = has_excerpt( $p ) ? get_the_excerpt( $p ) : '';
-					if ( hd_is_placeholder( $exc ) ) {
-						$exc = ''; // Hide theme demo text still stored on some projects.
-					}
-					?>
-					<div class="work__panel<?php echo 0 === $i ? ' is-active' : ''; ?>" role="tabpanel" id="<?php echo esc_attr( $uid . '-p' . $i ); ?>" aria-labelledby="<?php echo esc_attr( $uid . '-t' . $i ); ?>"<?php echo 0 === $i ? '' : ' hidden'; ?>>
-						<div class="work__media">
-							<?php echo get_the_post_thumbnail( $p, 'hd-wide', array( 'alt' => sprintf( /* translators: %s project */ __( '%s project artwork', 'hiadigi' ), $name ), 'loading' => 'lazy', 'sizes' => '(min-width: 1400px) 1324px, 92vw' ) ); ?>
-							<span class="tag tag--light work__badge"><span class="tag__dot" aria-hidden="true"></span><?php echo esc_html( trim( $name . ( $country ? ' · ' . $country : '' ) ) ); ?></span>
-						</div>
-						<div class="work__meta">
-							<div>
-								<p class="mono"><?php echo esc_html( $country ?: __( 'Client project', 'hiadigi' ) ); ?></p>
-								<h3 class="h4 work__title"><?php echo esc_html( $name ); ?></h3>
-							</div>
-							<div class="work__side">
-								<?php if ( $exc ) : ?>
-									<p><?php echo esc_html( $exc ); ?></p>
-								<?php endif; ?>
-								<div class="work__row">
-									<?php if ( $cats ) : ?>
-										<ul class="work__tags">
-											<?php foreach ( $cats as $c ) : ?>
-												<li class="tag"><?php echo esc_html( $c->name ); ?></li>
-											<?php endforeach; ?>
-										</ul>
-									<?php endif; ?>
-									<?php echo hd_button( array( 'label' => $s['view_label'], 'url' => $link, 'style' => 'accent', 'icon' => 'arrow-right' ) ); // phpcs:ignore ?>
-								</div>
-							</div>
-						</div>
-					</div>
-				<?php endforeach; ?>
-			</div>
+			</ol>
 		</div>
 		<?php
 		echo '</div></section>';

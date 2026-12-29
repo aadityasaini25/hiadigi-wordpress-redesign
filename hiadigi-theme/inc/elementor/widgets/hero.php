@@ -7,7 +7,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-use Elementor\Repeater;
 
 class HD_Hero extends HD_Widget {
 
@@ -40,11 +39,6 @@ class HD_Hero extends HD_Widget {
 		$this->text( 'stat_label', __( 'Stat label', 'hiadigi' ), '' );
 		$this->text( 'stat_value', __( 'Stat value (number)', 'hiadigi' ), '' );
 		$this->text( 'stat_suffix', __( 'Stat suffix', 'hiadigi' ), '+' );
-		$r = new Repeater();
-		$r->add_control( 'label', array( 'label' => __( 'Label', 'hiadigi' ), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '' ) );
-		$r->add_control( 'link', array( 'label' => __( 'Link', 'hiadigi' ), 'type' => \Elementor\Controls_Manager::URL ) );
-		$this->repeater( 'chips', __( 'Channel chips', 'hiadigi' ), $r, array(), '{{{ label }}}' );
-		$this->textarea( 'note', __( 'Right note', 'hiadigi' ), '' );
 		$this->end_controls_section();
 	}
 
@@ -63,8 +57,15 @@ class HD_Hero extends HD_Widget {
 			<?php endif; ?>
 
 			<div class="container hero__content">
-				<?php if ( ! empty( $s['eyebrow'] ) ) : ?>
-					<p class="tag tag--glass-dark" data-reveal><span class="tag__dot" aria-hidden="true"></span><?php echo esc_html( $s['eyebrow'] ); ?></p>
+				<?php
+				if ( ! empty( $s['eyebrow'] ) ) :
+					// "Main · stamp": the part after the last " · " becomes the orange stamp, like the headline highlights.
+					$hd_eb    = (string) $s['eyebrow'];
+					$hd_eb_at = mb_strrpos( $hd_eb, ' · ' );
+					$hd_main  = false === $hd_eb_at ? $hd_eb : mb_substr( $hd_eb, 0, $hd_eb_at );
+					$hd_stamp = false === $hd_eb_at ? '' : mb_substr( $hd_eb, $hd_eb_at + 3 );
+					?>
+					<p class="tag tag--glass-dark hero__eyebrow" data-reveal><span class="hero__eyebrow-main"><span class="tag__dot" aria-hidden="true"></span><?php echo esc_html( $hd_main ); ?></span><?php if ( '' !== $hd_stamp ) : ?><span class="screen-reader-text"> · </span><span class="hero__eyebrow-stamp"><?php echo esc_html( $hd_stamp ); ?></span><?php endif; ?></p>
 				<?php endif; ?>
 				<?php
 				$longest = max( array_map( 'mb_strlen', preg_split( '/\n|\s\|\s/', str_replace( array( '{', '}' ), '', (string) $s['title'] ) ) ?: array( '' ) ) );
@@ -90,22 +91,6 @@ class HD_Hero extends HD_Widget {
 						<p class="hero__stat-value" data-count="<?php echo esc_attr( preg_replace( '/[^0-9.]/', '', $s['stat_value'] ) ); ?>" data-suffix="<?php echo esc_attr( $s['stat_suffix'] ); ?>"><?php echo esc_html( $s['stat_value'] . $s['stat_suffix'] ); ?></p>
 					<?php endif; ?>
 				</div>
-				<?php if ( ! empty( $s['chips'] ) ) : ?>
-					<ul class="hero__chips" data-reveal style="--d:.4s">
-						<?php
-						foreach ( $s['chips'] as $i => $c ) {
-							$url = $c['link']['url'] ?? '';
-							$in  = '<span class="tag__num">' . esc_html( hd_num( $i + 1 ) ) . '</span>' . esc_html( $c['label'] );
-							echo '<li>' . ( $url ? '<a class="tag tag--glass-dark" href="' . esc_url( $url ) . '">' . $in . '</a>' : '<span class="tag tag--glass-dark">' . $in . '</span>' ) . '</li>'; // phpcs:ignore
-						}
-						?>
-					</ul>
-				<?php else : ?>
-					<span></span>
-				<?php endif; ?>
-				<?php if ( ! empty( $s['note'] ) ) : ?>
-					<p class="mono hero__note" data-reveal style="--d:.45s"><?php echo nl2br( esc_html( $s['note'] ) ); ?></p>
-				<?php endif; ?>
 			</div>
 		</section>
 		<?php

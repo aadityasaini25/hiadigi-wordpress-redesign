@@ -129,3 +129,39 @@ add_action(
 		update_post_meta( $post_id, 'hd_role', sanitize_text_field( wp_unslash( $_POST['hd_role'] ?? '' ) ) );
 	}
 );
+
+/* Google star rating for testimonials copied from Google (1-5). Stars only show when this is set. */
+add_action(
+	'add_meta_boxes',
+	function () {
+		add_meta_box(
+			'hd_rating',
+			__( 'Google rating', 'hiadigi' ),
+			function ( $post ) {
+				wp_nonce_field( 'hd_rating', 'hd_rating_nonce' );
+				$v = (int) get_post_meta( $post->ID, 'hd_rating', true );
+				echo '<select name="hd_rating" class="widefat"><option value="0">' . esc_html__( 'Not set (no stars shown)', 'hiadigi' ) . '</option>';
+				for ( $i = 5; $i >= 1; $i-- ) {
+					printf( '<option value="%1$d"%2$s>%1$d ★</option>', (int) $i, selected( $v, $i, false ) );
+				}
+				echo '</select><p class="description">' . esc_html__( 'The star rating this review has on Google.', 'hiadigi' ) . '</p>';
+			},
+			'cpt_testimonials',
+			'side'
+		);
+	}
+);
+
+add_action(
+	'save_post_cpt_testimonials',
+	function ( $post_id ) {
+		if ( ! isset( $_POST['hd_rating_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['hd_rating_nonce'] ), 'hd_rating' ) ) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+		$r = max( 0, min( 5, absint( $_POST['hd_rating'] ?? 0 ) ) );
+		update_post_meta( $post_id, 'hd_rating', $r );
+	}
+);

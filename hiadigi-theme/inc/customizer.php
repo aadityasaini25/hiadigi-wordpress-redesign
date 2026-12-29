@@ -34,7 +34,9 @@ add_action(
 			'whatsapp'         => array( 'hd_contact', __( 'WhatsApp number (digits, with country code)', 'hiadigi' ), 'text', 'sanitize_text_field' ),
 			'address'          => array( 'hd_contact', __( 'Office address', 'hiadigi' ), 'textarea', 'sanitize_textarea_field' ),
 			'map_url'          => array( 'hd_contact', __( 'Map link (Google Maps URL)', 'hiadigi' ), 'url', 'esc_url_raw' ),
-			'open_hours'       => array( 'hd_contact', __( 'Opening hours (e.g. Mon-Fri 09:00-18:00)', 'hiadigi' ), 'text', 'sanitize_text_field' ),
+			'google_reviews_url' => array( 'hd_contact', __( 'Google reviews link (Google Business Profile)', 'hiadigi' ), 'url', 'esc_url_raw' ),
+			'availability'     => array( 'hd_contact', __( 'Availability (e.g. Available 24/7)', 'hiadigi' ), 'text', 'sanitize_text_field' ),
+			'availability_note' => array( 'hd_contact', __( 'Availability note (footer, second line)', 'hiadigi' ), 'text', 'sanitize_text_field' ),
 			'timezone'         => array( 'hd_contact', __( 'Office time zone (e.g. Asia/Kolkata)', 'hiadigi' ), 'text', 'sanitize_text_field' ),
 			'time_label'       => array( 'hd_contact', __( 'Office city label', 'hiadigi' ), 'text', 'sanitize_text_field' ),
 			'legal_name'       => array( 'hd_contact', __( 'Legal company name', 'hiadigi' ), 'text', 'sanitize_text_field' ),
@@ -46,7 +48,6 @@ add_action(
 			'x'                => array( 'hd_social', 'X (Twitter)', 'url', 'esc_url_raw' ),
 
 			'footer_blurb'     => array( 'hd_footer', __( 'Footer intro text', 'hiadigi' ), 'textarea', 'sanitize_textarea_field' ),
-			'footer_note'      => array( 'hd_footer', __( 'Footer status chip', 'hiadigi' ), 'text', 'sanitize_text_field' ),
 			'footer_cta_label' => array( 'hd_footer', __( 'Footer button label', 'hiadigi' ), 'text', 'sanitize_text_field' ),
 			'footer_cta_url'   => array( 'hd_footer', __( 'Footer button link', 'hiadigi' ), 'url', 'esc_url_raw' ),
 			'wordmark'         => array( 'hd_footer', __( 'Large footer wordmark', 'hiadigi' ), 'text', 'sanitize_text_field' ),

@@ -52,6 +52,8 @@ class HD_Page_Hero extends HD_Widget {
 		$this->start_controls_section( 'v', array( 'label' => __( 'Visual (Text + visual layout)', 'hiadigi' ) ) );
 		$this->select( 'visual_type', __( 'Visual', 'hiadigi' ), array_merge( array( 'image' => __( 'Image', 'hiadigi' ), 'none' => __( 'None', 'hiadigi' ) ), hd_mock_types() ), 'image' );
 		$this->image( 'image', __( 'Image', 'hiadigi' ) );
+		$this->text( 'image_caption', __( 'Image caption ("Name | Place", optional)', 'hiadigi' ), '' );
+		$this->toggle( 'place_photo', __( 'Use the built-in city photo (Our presence pages)', 'hiadigi' ) );
 		$this->text( 'mock_query', __( 'Search text (SEO visual)', 'hiadigi' ), '' );
 		$this->end_controls_section();
 	}
@@ -63,10 +65,14 @@ class HD_Page_Hero extends HD_Widget {
 		$btns   = hd_el_button( $s['btn1_label'], $s['btn1_link'], 'dark' === $s['theme'] ? 'accent' : 'dark', 'calendar' ) . hd_el_button( $s['btn2_label'], $s['btn2_link'], 'dark' === $s['theme'] ? 'glass' : 'ghost' );
 		$title  = trim( (string) $s['title'] ) ? $s['title'] : get_the_title();
 		$visual = '';
-		if ( 'visual' === $layout ) {
+		$place  = 'visual' === $layout && 'yes' === ( $s['place_photo'] ?? 'yes' ) ? hd_place_photo( (string) get_post_field( 'post_name', get_the_ID() ) ) : null;
+		if ( $place ) {
+			$visual = hd_place_figure( $place );
+		} elseif ( 'visual' === $layout ) {
 			if ( 'image' === $s['visual_type'] ) {
 				$img    = hd_img( $s['image'], 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(min-width: 1024px) 46vw, 92vw' ) );
-				$visual = $img ? '<div class="phero__visual">' . $img . '</div>' : '';
+				$cap    = trim( (string) ( $s['image_caption'] ?? '' ) ) ?: hd_image_caption( $s['image'] );
+				$visual = $img ? '<figure class="phero__visual">' . $img . hd_figcap( $cap ) . '</figure>' : '';
 			} elseif ( 'none' !== $s['visual_type'] ) {
 				$args   = $s['mock_query'] ? array( 'query' => $s['mock_query'], 'tinted' => true ) : array( 'tinted' => true );
 				$visual = '<div class="phero__visual">' . hd_mock( $s['visual_type'], $args ) . '</div>';
@@ -95,7 +101,7 @@ class HD_Page_Hero extends HD_Widget {
 			$text_block .= '<p class="phero__sub" data-reveal style="--d:.08s">' . hd_hl( $s['subtitle'] ) . '</p>';
 		}
 		if ( $s['text'] ) {
-			$text_block .= '<p class="lead phero__text" data-reveal style="--d:.14s">' . nl2br( esc_html( $s['text'] ) ) . '</p>';
+			$text_block .= '<p class="lead phero__text" data-reveal style="--d:.14s">' . nl2br( esc_html( hd_clean_desc( (string) $s['text'] ) ) ) . '</p>';
 		}
 		if ( $facts ) {
 			$text_block .= '<ul class="phero__facts">';

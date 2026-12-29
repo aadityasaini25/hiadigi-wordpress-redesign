@@ -70,12 +70,12 @@ class HD_CTA extends HD_Widget {
 				<?php if ( $s['note'] ) : ?><p class="mono"><?php echo esc_html( $s['note'] ); ?></p><?php endif; ?>
 			</div>
 			<?php if ( 'yes' === $s['show_card'] ) : ?>
-				<aside class="avail" data-reveal style="--d:.15s" data-hours="<?php echo esc_attr( hd_opt( 'open_hours' ) ); ?>">
-					<p class="mono"><span class="dot dot--off" aria-hidden="true"></span><span data-open-status><?php echo esc_html( hd_opt( 'open_hours' ) ); ?></span></p>
+				<aside class="avail" data-reveal style="--d:.15s">
+					<p class="mono"><span class="dot dot--accent dot--live" aria-hidden="true"></span><span><?php echo esc_html( hd_opt( 'availability' ) ); ?></span></p>
 					<?php if ( $s['card_title'] ) : ?><h3><?php echo esc_html( $s['card_title'] ); ?></h3><?php endif; ?>
 					<div class="avail__row">
-						<p class="mono"><?php echo esc_html( sprintf( /* translators: %s city */ __( 'Our time · %s', 'hiadigi' ), hd_opt( 'time_label' ) ) ); ?></p>
-						<p class="avail__clock" data-clock data-seconds>--:--:--</p>
+						<p class="mono"><?php esc_html_e( 'Your time', 'hiadigi' ); ?><span data-tz-label></span></p>
+						<p class="avail__clock" data-clock data-local data-seconds>--:--:--</p>
 					</div>
 					<?php if ( $email || $phone ) : ?>
 						<div class="avail__links">

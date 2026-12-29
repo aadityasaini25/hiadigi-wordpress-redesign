@@ -45,7 +45,7 @@ class HD_FAQ extends HD_Widget {
 		$r = new Repeater();
 		$r->add_control( 'q', array( 'label' => __( 'Question', 'hiadigi' ), 'type' => Controls_Manager::TEXT, 'label_block' => true ) );
 		$r->add_control( 'a', array( 'label' => __( 'Answer', 'hiadigi' ), 'type' => Controls_Manager::WYSIWYG ) );
-		$r->add_control( 'tag', array( 'label' => __( 'Tag', 'hiadigi' ), 'type' => Controls_Manager::TEXT ) );
+		$r->add_control( 'tag', array( 'label' => __( 'Tag (not shown in the current design)', 'hiadigi' ), 'type' => Controls_Manager::TEXT ) );
 		$this->repeater( 'items', __( 'Questions', 'hiadigi' ), $r, array(), '{{{ q }}}' );
 		$this->toggle( 'schema', __( 'Output FAQ structured data', 'hiadigi' ), '' );
 		$this->end_controls_section();
@@ -78,14 +78,12 @@ class HD_FAQ extends HD_Widget {
 				<?php endif; ?>
 			</div>
 			<div class="faq__list" data-accordion>
-				<span class="faq__line" aria-hidden="true"><i></i></span>
 				<?php foreach ( $items as $i => $it ) : ?>
 					<div class="faq__item<?php echo 0 === $i ? ' is-open' : ''; ?>">
 						<h3 class="faq__q">
 							<button type="button" id="<?php echo esc_attr( "$uid-q$i" ); ?>" aria-expanded="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( "$uid-a$i" ); ?>">
 								<span class="mono faq__n"><?php echo esc_html( hd_num( $i + 1 ) ); ?></span>
 								<span class="faq__qt"><?php echo esc_html( $it['q'] ); ?></span>
-								<?php echo $it['tag'] ? '<span class="tag faq__tag">' . esc_html( $it['tag'] ) . '</span>' : '<span></span>'; ?>
 								<span class="faq__icon" aria-hidden="true"><?php echo hd_icon( 'plus' ); // phpcs:ignore ?></span>
 							</button>
 						</h3>

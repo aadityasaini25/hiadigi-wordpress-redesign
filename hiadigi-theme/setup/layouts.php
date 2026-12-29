@@ -449,17 +449,6 @@ function hd_layout_home(): array {
 				'btn_link'    => hd_link( '/about-us/' ),
 				'facts'       => "Campaigns planned around your audience\nStrategy, design and build under one roof\nA reply within 24 hours",
 				'show_panel'  => 'yes',
-				'count_label' => 'Finding the right audience',
-				'big_small'   => '',
-				'big'         => '1 of 1',
-				'big_sub'     => 'No two businesses are the same, so neither are our plans.',
-				'groups'      => hd_rows(
-					array(
-						array( 'tag' => 'Search', 'text' => 'People looking for what you sell' ),
-						array( 'tag' => 'Social', 'text' => 'The communities your customers follow' ),
-						array( 'tag' => 'Ads', 'text' => 'Ready-to-buy visitors, on budget' ),
-					)
-				),
 			)
 		),
 		hd_block_services(),
@@ -475,6 +464,7 @@ function hd_layout_home(): array {
 				'count'      => 6,
 				'ids'        => '',
 				'view_label' => 'View project',
+				'show_index' => '',
 			)
 		),
 		hd_block_process(),
@@ -514,6 +504,10 @@ function hd_content_blocks( array $page, int $skip_images = 0 ): array {
 			$take         = min( $skip_images, count( $imgs ) );
 			$imgs         = array_slice( $imgs, $take );
 			$skip_images -= $take;
+		}
+		$imgs = array_values( array_filter( $imgs, static fn( $i ) => ! hd_is_decorative_image( $i['src'] ?? '' ) ) );
+		if ( ! $imgs && '' === trim( wp_strip_all_tags( $sec['html'] ) ) && 0 === strcasecmp( trim( $sec['heading'] ), trim( $page['h1'] ?: $page['title'] ) ) ) {
+			continue; // Heading-only block that repeats the page title.
 		}
 		if ( '' === trim( $sec['heading'] ) && '' === trim( wp_strip_all_tags( $sec['html'] ) ) ) {
 			$extra = array_merge( $extra, $imgs );
@@ -710,7 +704,6 @@ function hd_contact_block( array $over = array() ): array {
 				'talk_btn'    => 'Book a call',
 				'talk_link'   => hd_link( '/talk-with-us/' ),
 				'email_note'  => 'We reply within 24 hours',
-				'show_map'    => 'yes',
 			),
 			$over
 		)

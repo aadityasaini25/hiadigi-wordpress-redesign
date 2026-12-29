@@ -3,13 +3,13 @@
  "redirects": [
   {
    "source": "/search-engine-optimization-image/",
-   "destination": "/wp-content/uploads/2024/08/Search-Engine-Optimization.png",
-   "permanent": false
+   "destination": "/search-engine-optimization/",
+   "permanent": true
   },
   {
    "source": "/website-development-image/",
-   "destination": "/wp-content/uploads/2024/08/Website-Development.png",
-   "permanent": false
+   "destination": "/website-development/",
+   "permanent": true
   }
  ],
  "headers": [

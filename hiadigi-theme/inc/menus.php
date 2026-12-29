@@ -113,3 +113,28 @@ function hd_menu_name( string $location, string $fallback ): string {
 	}
 	return $fallback;
 }
+
+/**
+ * Menu items that point at an image (attachment) instead of its page — e.g. the
+ * "search-engine-optimization-image" attachment — link to the matching page.
+ */
+function hd_fix_attachment_menu_items( array $items ): array {
+	foreach ( $items as $item ) {
+		if ( 'post_type' !== $item->type || 'attachment' !== $item->object ) {
+			continue;
+		}
+		$att  = get_post( (int) $item->object_id );
+		$page = $att ? get_page_by_path( preg_replace( '/-(image|img|png|jpg|jpeg|webp)$/', '', $att->post_name ) ) : null;
+		if ( ! $page && '' !== trim( (string) $item->title ) ) {
+			$found = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'title' => $item->title, 'numberposts' => 1 ) );
+			$page  = $found ? $found[0] : null;
+		}
+		if ( $page ) {
+			$item->url       = get_permalink( $page );
+			$item->object    = 'page';
+			$item->object_id = $page->ID;
+		}
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'hd_fix_attachment_menu_items' );

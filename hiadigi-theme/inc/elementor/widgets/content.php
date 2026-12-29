@@ -27,6 +27,7 @@ class HD_Content extends HD_Widget {
 		$this->textarea( 'title', __( 'Heading (H2)', 'hiadigi' ), '' );
 		$this->wysiwyg( 'body', __( 'Text', 'hiadigi' ), '' );
 		$this->image( 'image', __( 'Image (under the heading)', 'hiadigi' ) );
+		$this->text( 'image_caption', __( 'Image caption ("Name | Place", optional)', 'hiadigi' ), '' );
 		$this->text( 'btn_label', __( 'Button', 'hiadigi' ), '' );
 		$this->url( 'btn_link', __( 'Button link', 'hiadigi' ) );
 		$this->select(
@@ -49,6 +50,10 @@ class HD_Content extends HD_Widget {
 		$s      = $this->get_settings_for_display();
 		$layout = $s['layout'];
 		$img    = hd_img( $s['image'], 'large', array( 'sizes' => '(min-width: 1024px) 38vw, 92vw' ) );
+		$body   = trim( wp_strip_all_tags( (string) $s['body'] ) );
+		if ( ! $this->is_editor() && '' === $body && ! $img && empty( $s['btn_label'] ) && 0 === strcasecmp( trim( wp_strip_all_tags( hd_hl( (string) $s['title'] ) ) ), trim( get_the_title() ) ) ) {
+			return; // A heading-only block that repeats the page title.
+		}
 		$cls    = 'content' . ( 'single' === $layout ? ' content--single' : '' ) . ( 'reverse' === $layout ? ' content--reverse' : '' );
 		$this->open( 'sec sec--content' . ( 'yes' === $s['tight'] ? ' sec--tight' : '' ), $s['theme'] ?: 'light' );
 		echo '<div class="container ' . esc_attr( $cls ) . '">';
@@ -59,7 +64,7 @@ class HD_Content extends HD_Widget {
 				echo '<h2 class="h3" data-reveal>' . hd_hl( $s['title'] ) . '</h2>'; // phpcs:ignore
 			}
 			if ( $img ) {
-				echo '<figure class="content__img" data-reveal="fade">' . $img . '</figure>'; // phpcs:ignore
+				echo '<figure class="content__img" data-reveal="fade">' . $img . hd_figcap( trim( (string) ( $s['image_caption'] ?? '' ) ) ?: hd_image_caption( $s['image'] ) ) . '</figure>'; // phpcs:ignore
 			}
 			echo '</div>';
 		}

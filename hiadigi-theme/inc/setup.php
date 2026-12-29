@@ -52,7 +52,6 @@ add_action(
 			'HD',
 			array(
 				'tz'   => hd_opt( 'timezone' ),
-				'open' => hd_opt( 'open_hours', 'Mon-Fri 09:00-18:00' ),
 			)
 		);
 		// No comments UI on this site.

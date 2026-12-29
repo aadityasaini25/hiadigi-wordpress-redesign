@@ -33,7 +33,7 @@ class HD_Image_Row extends HD_Widget {
 		$s = $this->get_settings_for_display();
 		echo '<section class="sec sec--imgrow sec--flush-top" data-theme="light"><div class="container imgrow">';
 		foreach ( array( 'img1', 'img2', 'img3' ) as $i => $k ) {
-			$img = hd_img( $s[ $k ], 'large', array( 'sizes' => '(min-width: 1024px) 40vw, 92vw' ) );
+			$img = hd_is_decorative_image( $s[ $k ] ) ? '' : hd_img( $s[ $k ], 'large', array( 'sizes' => '(min-width: 1024px) 40vw, 92vw' ) );
 			if ( $img ) {
 				echo '<figure data-reveal style="--d:' . esc_attr( $i * 0.1 ) . 's">' . $img . '</figure>'; // phpcs:ignore
 			}
