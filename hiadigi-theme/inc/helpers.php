@@ -26,15 +26,17 @@ function hd_opt( string $key, $default = '' ) {
  */
 function hd_opt_defaults(): array {
 	return array(
-		'header_cta_label' => __( 'Let\'s talk', 'hiadigi' ),
+		'header_cta_label' => __( 'Let\'s Talk', 'hiadigi' ),
 		'header_cta_url'   => '/talk-with-us/',
-		'footer_cta_label' => __( 'Book a free consultation', 'hiadigi' ),
+		'footer_cta_label' => __( 'Book a Free Consultation', 'hiadigi' ),
 		'footer_cta_url'   => '/free-consultation/',
 		'timezone'         => 'Asia/Kolkata',
 		'time_label'       => 'New Delhi',
 		'availability'     => __( 'Available 24/7', 'hiadigi' ),
 		'availability_note' => __( 'For clients in every time zone', 'hiadigi' ),
 		'wordmark'         => get_bloginfo( 'name' ),
+		'instagram'        => 'https://www.instagram.com/hiadigimarketing/',
+		'facebook'         => 'https://www.facebook.com/Hiadigi/',
 	);
 }
 
@@ -158,13 +160,17 @@ function hd_el_button( string $label, $link, string $style = 'dark', string $ico
 }
 
 /** Section label chip: "(01) Services". */
-function hd_chip( ?string $text, string $class = '' ): string {
+function hd_chip( ?string $text, string $class = '', bool $line = false ): string {
 	if ( '' === trim( (string) $text ) ) {
 		return '';
 	}
 	// Section markers typed as "(01) Why HiaDigi": the number is dropped (client request); a drawn rule + label remain.
 	if ( preg_match( '/^\((\d{1,3})\)\s+(.+)$/u', trim( (string) $text ), $m ) ) {
 		return sprintf( '<span class="chip chip--num %s"><span class="chip__label">%s</span></span>', esc_attr( $class ), esc_html( $m[2] ) );
+	}
+	// $line: same rule + label look as the other section headings, for plain labels.
+	if ( $line ) {
+		return sprintf( '<span class="chip chip--num %s"><span class="chip__label">%s</span></span>', esc_attr( $class ), esc_html( trim( (string) $text ) ) );
 	}
 	return sprintf( '<span class="chip %s"><span class="chip__dot" aria-hidden="true"></span>%s</span>', esc_attr( $class ), esc_html( $text ) );
 }

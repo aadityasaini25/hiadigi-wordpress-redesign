@@ -32,6 +32,9 @@ class HD_Why_Crowd extends HD_Widget {
 			array( 'name' => 'Singapore', 'lat' => '1.35', 'lng' => '103.82', 'places' => "Tampines | /tampines/\nBukit Batok | /bukit-batoks/\nJurong East | /jurong-east/\nWoodlands | /woodlands/\nAng Mo Kio | /ang-mo-kio/" ),
 			array( 'name' => 'UAE', 'lat' => '25.20', 'lng' => '55.27', 'places' => "Dubai | /dubai/\nAbu Dhabi | /abu-dhabi/\nSharjah | /sharjah/\nAjman | /ajman/\nAl Ain | /al-ain/" ),
 			array( 'name' => 'Australia', 'lat' => '-33.87', 'lng' => '151.21', 'places' => "Sydney | /sydney/\nMelbourne | /melbourne/\nBrisbane | /brisbane/\nAdelaide | /adelaide/\nPerth | /perth/" ),
+			array( 'name' => 'Malaysia', 'lat' => '3.14', 'lng' => '101.69', 'places' => '' ),
+			array( 'name' => 'China', 'lat' => '39.90', 'lng' => '116.40', 'places' => '' ),
+			array( 'name' => 'USA', 'lat' => '40.71', 'lng' => '-74.01', 'places' => '' ),
 		);
 	}
 
@@ -45,7 +48,7 @@ class HD_Why_Crowd extends HD_Widget {
 		$this->toggle( 'show_panel', __( 'Show panel', 'hiadigi' ) );
 		$this->text( 'g_label', __( 'Top label', 'hiadigi' ), __( 'Our presence', 'hiadigi' ) );
 		$this->text( 'g_big', __( 'Big text ({count} = number of markets)', 'hiadigi' ), __( '{count} countries', 'hiadigi' ) );
-		$this->textarea( 'g_sub', __( 'Text under the big text', 'hiadigi' ), __( 'One team in New Delhi, working with businesses in India, Singapore, the UAE and Australia.', 'hiadigi' ) );
+		$this->textarea( 'g_sub', __( 'Text under the big text', 'hiadigi' ), __( 'One team in New Delhi, working with businesses in India, Singapore, the UAE, Australia, Malaysia, China and the USA.', 'hiadigi' ) );
 		$this->text( 'g_hq', __( 'Office label', 'hiadigi' ), __( 'New Delhi · Office', 'hiadigi' ) );
 		$this->text( 'g_hq_lat', __( 'Office latitude', 'hiadigi' ), '28.61' );
 		$this->text( 'g_hq_lng', __( 'Office longitude', 'hiadigi' ), '77.21' );
@@ -55,7 +58,7 @@ class HD_Why_Crowd extends HD_Widget {
 		$r->add_control( 'lng', array( 'label' => __( 'Longitude', 'hiadigi' ), 'type' => Controls_Manager::TEXT ) );
 		$r->add_control( 'places', array( 'label' => __( 'Places ("Name | /link/", one per line)', 'hiadigi' ), 'type' => Controls_Manager::TEXTAREA ) );
 		$this->repeater( 'g_markets', __( 'Markets (pins with an arc from the office)', 'hiadigi' ), $r, self::default_markets(), '{{{ name }}}' );
-		$this->textarea( 'g_projects', __( 'Client project countries ("Country | lat | lng", one per line)', 'hiadigi' ), "Malaysia | 3.14 | 101.69\nCanada | 43.65 | -79.38\nNorway | 59.91 | 10.75" );
+		$this->textarea( 'g_projects', __( 'Client project countries ("Country | lat | lng", one per line)', 'hiadigi' ), "Canada | 43.65 | -79.38\nNorway | 59.91 | 10.75" );
 		$this->text( 'g_projects_label', __( 'Legend: client projects', 'hiadigi' ), __( 'Client projects', 'hiadigi' ) );
 		$this->text( 'g_markets_label', __( 'Legend: markets', 'hiadigi' ), __( 'Markets we serve', 'hiadigi' ) );
 		$this->end_controls_section();
@@ -129,13 +132,16 @@ class HD_Why_Crowd extends HD_Widget {
 							<?php foreach ( $markets as $i => $m ) : ?>
 								<li class="globe__mkt<?php echo 0 === $i ? ' is-active' : ''; ?>" data-mkt="<?php echo (int) $i; ?>">
 									<button class="globe__mkt-btn" type="button" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>"><span class="globe__mkt-num mono"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><span class="globe__mkt-name"><?php echo esc_html( $m['name'] ); ?></span><span class="screen-reader-text"><?php esc_html_e( 'Show on the globe', 'hiadigi' ); ?></span></button>
+									<?php $hd_places = $this->places( (string) ( $m['places'] ?? '' ) ); ?>
+									<?php if ( $hd_places ) : ?>
 									<p class="globe__places mono">
 										<?php
-										foreach ( $this->places( (string) ( $m['places'] ?? '' ) ) as $p ) {
+										foreach ( $hd_places as $p ) {
 											echo $p[1] ? '<a href="' . esc_url( $p[1] ) . '">' . esc_html( $p[0] ) . '</a>' : '<span>' . esc_html( $p[0] ) . '</span>'; // phpcs:ignore
 										}
 										?>
 									</p>
+									<?php endif; ?>
 								</li>
 							<?php endforeach; ?>
 						</ul>

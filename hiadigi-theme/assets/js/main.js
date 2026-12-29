@@ -632,6 +632,29 @@
 		doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(null); } });
 	}
 
+	/* ---------- Showcase videos (services card): load + play only while that card is open and on screen ---------- */
+	function initShowcase() {
+		$$('[data-showcase]').forEach(function (box) {
+			if (!once(box, 'showcase')) { return; }
+			var vids = $$('video', box), card = box.closest('.svc__card'), seen = false;
+			function sync() {
+				var on = seen && (!card || card.classList.contains('is-active')) && !reduce.matches && !(navigator.connection && navigator.connection.saveData);
+				vids.forEach(function (v) {
+					if (on) {
+						if (!v.getAttribute('src')) { v.src = v.getAttribute('data-src'); }
+						v.muted = true;
+						var p = v.play(); if (p && p.catch) { p.catch(function () {}); }
+					} else { v.pause(); }
+				});
+			}
+			if ('IntersectionObserver' in window) {
+				new IntersectionObserver(function (en) { seen = en[0].isIntersecting; sync(); }).observe(box);
+			} else { seen = true; }
+			if (card && 'MutationObserver' in window) { new MutationObserver(sync).observe(card, { attributes: true, attributeFilter: ['class'] }); }
+			sync();
+		});
+	}
+
 	/* ---------- Services accordion ---------- */
 	function initServices() {
 		$$('[data-svc]').forEach(function (wrap) {
@@ -819,6 +842,7 @@
 		initGlobe();
 		initSitecards();
 		initServices();
+		initShowcase();
 		initTabs();
 		initProcess();
 		initAccordion();

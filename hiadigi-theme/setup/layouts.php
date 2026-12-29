@@ -192,7 +192,7 @@ function hd_block_services( array $over = array() ): array {
 		array_merge(
 			array(
 				'chip'          => '(02) Services',
-				'title'         => "Everything you need\nto {grow} online",
+				'title'         => "Everything you need\nto {Grow} Online",
 				'title_tag'     => 'h2',
 				'intro'         => 'No two businesses are the same, and neither are our solutions. Pick a service to see what is included.',
 				'services'      => hd_rows( $rows ),
@@ -230,7 +230,7 @@ function hd_block_process( array $over = array() ): array {
 		array_merge(
 			array(
 				'chip'   => '(04) How we work',
-				'title'  => "From first call\nto {growth}",
+				'title'  => "From First Call\nto {Growth}",
 				'text'   => 'Our team recognises the challenges involved in delivering strategies for marketing, web design and development. This is how we work with every client.',
 				'steps'  => hd_rows(
 					array(
@@ -254,7 +254,7 @@ function hd_block_numbers( array $over = array() ): array {
 		array_merge(
 			array(
 				'chip'       => '(05) Our journey',
-				'title'      => "The story\n{so far}",
+				'title'      => "The Story\n{so far}",
 				'title_tag'  => 'h2',
 				'intro'      => 'Our passion for the work is fuelled by our care for each other.',
 				'dash_left'  => 'HiaDigi · Our journey',
@@ -298,7 +298,7 @@ function hd_block_faq( array $over = array() ): array {
 		array_merge(
 			array(
 				'chip'      => '(09) FAQ',
-				'title'     => "Questions,\n{answered}",
+				'title'     => "Questions,\n{Answered}",
 				'title_tag' => 'h2',
 				'show_ask'  => 'yes',
 				'ask_label' => 'Still unsure?',
@@ -324,7 +324,7 @@ function hd_block_cta( array $over = array() ): array {
 				'title'      => "Let's grow\nyour {brand}",
 				'text'       => 'Send us some information about your next project, and ask questions about how we work. We will get back to you within 24 hours.',
 				'shortcode'  => '',
-				'btn1_label' => 'Book a free consultation',
+				'btn1_label' => 'Book a Free Consultation',
 				'btn1_link'  => hd_link( '/free-consultation/' ),
 				'btn2_label' => 'Contact us',
 				'btn2_link'  => hd_link( '/contacts/' ),
@@ -342,29 +342,32 @@ function hd_block_cta( array $over = array() ): array {
 
 function hd_block_radar( array $over = array() ): array {
 	// Upper-right quadrant is left free for the ring labels.
-	$pts = array( // name, country, ring (2 India · 3 Asia & Gulf · 4 worldwide), angle
-		array( 'Ozcoolers', 'Australia', 4, 110 ),
-		array( 'Digiwiz', 'India', 2, 130 ),
-		array( 'Printouts', 'Dubai', 3, 158 ),
-		array( 'Moore Plumbing', 'Australia', 4, 188 ),
-		array( 'Gaeevents', 'Dubai', 3, 218 ),
-		array( 'Sariska Courtyard', 'India', 2, 248 ),
-		array( 'Pciservices', 'Canada', 4, 278 ),
-		array( 'Thethinktank', 'Dubai', 3, 310 ),
-		array( 'Hotelonlinegroup', 'Norway', 4, 342 ),
+	$pts = array( // name, country, ring (2 India · 3 Asia & Gulf · 4 worldwide), angle, mono (country-only point)
+		array( 'Ozcoolers', 'Australia', 4, 105, '' ),
+		array( 'Digiwiz', 'India', 2, 128, '' ),
+		array( 'Traditional Wellness', 'Malaysia', 3, 150, '' ),
+		array( 'United States', '', 4, 168, 'yes' ),
+		array( 'Printouts', 'Dubai', 3, 192, '' ),
+		array( 'Moore Plumbing', 'Australia', 4, 218, '' ),
+		array( 'Gaeevents', 'Dubai', 3, 238, '' ),
+		array( 'Sariska Courtyard', 'India', 2, 258, '' ),
+		array( 'Pciservices', 'Canada', 4, 278, '' ),
+		array( 'China', '', 3, 298, 'yes' ),
+		array( 'Thethinktank', 'Dubai', 3, 320, '' ),
+		array( 'Hotelonlinegroup', 'Norway', 4, 342, '' ),
 	);
 	$rows = array();
 	foreach ( $pts as $p ) {
-		$rows[] = array( 'name' => $p[0], 'tag' => $p[1], 'ring' => $p[2], 'angle' => $p[3], 'mono' => '' );
+		$rows[] = array( 'name' => $p[0], 'tag' => $p[1], 'ring' => $p[2], 'angle' => $p[3], 'mono' => $p[4] ?? '' );
 	}
 	return hd_w(
 		'hd_clients_radar',
 		array_merge(
 			array(
 				'chip'       => '(00) Clients',
-				'title'      => "50+ brands,\n{one} team.",
+				'title'      => "50+ Brands,\n{One} Team.",
 				'text'       => 'We plan, design, build and promote brands for businesses in India and abroad.',
-				'meta'       => "50+ clients on board\nProjects in India, the UAE, Malaysia, Australia, Canada and Norway",
+				'meta'       => "50+ clients on board\nProjects in India, the UAE, Malaysia, Australia, Canada, Norway, the USA and China",
 				'ping_label' => 'On the radar:',
 				'rings'      => 'Delhi NCR, India, Asia & Gulf, Worldwide',
 				'points'     => hd_rows( $rows ),
@@ -395,12 +398,12 @@ function hd_block_pricing( array $over = array() ): array {
 		array_merge(
 			array(
 				'chip'           => '(08) Pricing',
-				'title'          => "Choose the\nbest {package}",
+				'title'          => "Choose the\nBest {Package}",
 				'title_tag'      => 'h2',
 				'intro'          => 'Unlock your online potential with our comprehensive SEO packages.',
 				'plans'          => hd_rows( array( $plan( 'Silver', '250', 15 ), $plan( 'Gold', '300', 30, 'yes' ), $plan( 'Platinum', '350', 50 ) ) ),
 				'foot_note'      => 'Prices in US dollars. Not sure which pack fits? We will help you choose.',
-				'foot_btn_label' => 'Book a free consultation',
+				'foot_btn_label' => 'Book a Free Consultation',
 				'foot_btn_link'  => hd_link( '/free-consultation/' ),
 			),
 			$over
@@ -424,9 +427,9 @@ function hd_layout_home(): array {
 				'eyebrow'     => 'Digital marketing agency · since 2017',
 				'title'       => "Beyond the {Screen},\nBuilding Digital {Legacies}",
 				'text'        => 'We are a digital marketing agency specialising in website design, website development and digital marketing. Our result-driven team takes each task as its first.',
-				'btn1_label'  => 'Book a free consultation',
+				'btn1_label'  => 'Book a Free Consultation',
 				'btn1_link'   => hd_link( '/free-consultation/' ),
-				'btn2_label'  => 'Our services',
+				'btn2_label'  => 'Our Services',
 				'btn2_link'   => hd_link( '#services' ),
 				'bg'          => hd_media( '2026/05/2.jpg' ),
 				'hint'        => 'Move to explore · click to send a ripple',
@@ -456,7 +459,7 @@ function hd_layout_home(): array {
 			'hd_work_showcase',
 			array(
 				'chip'       => '(03) Work',
-				'title'      => "Selected\n{projects}",
+				'title'      => "Selected\n{Projects}",
 				'title_tag'  => 'h2',
 				'intro'      => 'A few of the brands we have designed, built and promoted.',
 				'btn_label'  => 'All projects',
@@ -594,7 +597,7 @@ function hd_location_country( string $slug, string $fallback ): string {
 
 function hd_hero_buttons(): array {
 	return array(
-		'btn1_label' => 'Book a free consultation',
+		'btn1_label' => 'Book a Free Consultation',
 		'btn1_link'  => hd_link( '/free-consultation/' ),
 		'btn2_label' => 'Talk with us',
 		'btn2_link'  => hd_link( '/talk-with-us/' ),

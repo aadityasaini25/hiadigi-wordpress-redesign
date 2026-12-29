@@ -48,12 +48,25 @@ function hd_mock( string $type, array $args = array() ): string {
 			?>
 			<div class="mock mock--ads<?php echo esc_attr( $tinted ); ?>" aria-hidden="true">
 				<div class="mock__ad"><div><small><?php esc_html_e( 'Sponsored', 'hiadigi' ); ?></small><strong><?php esc_html_e( 'Get a free quote for your project today', 'hiadigi' ); ?></strong><em><?php esc_html_e( 'Book now', 'hiadigi' ); ?></em></div><span class="mock__ad-img"></span></div>
-				<div class="mock__gauges">
+				<?php if ( file_exists( HD_DIR . '/assets/img/services/ads-chart.webp' ) ) : ?>
+					<?php // A real campaign dashboard (tiles + chart cropped from a Google Ads screenshot). ?>
+					<div class="mock__dash">
+						<p class="mock__dash-head"><b><?php esc_html_e( 'Google Ads', 'hiadigi' ); ?></b><span><?php esc_html_e( 'Campaign overview', 'hiadigi' ); ?></span></p>
+						<div class="mock__dash-tiles">
+							<?php for ( $t = 1; $t <= 4; $t++ ) : ?>
+								<img src="<?php echo esc_url( HD_URI . '/assets/img/services/ads-tile-' . $t . '.webp' ); ?>" alt="" width="178" height="102" loading="lazy" decoding="async">
+							<?php endfor; ?>
+						</div>
+						<img class="mock__dash-chart" src="<?php echo esc_url( HD_URI . '/assets/img/services/ads-chart.webp' ); ?>" alt="" width="860" height="212" loading="lazy" decoding="async">
+					</div>
+				<?php else : ?>
+					<div class="mock__gauges">
 					<?php foreach ( array( 'CTR', 'CPC' ) as $i => $g ) : ?>
 						<div class="mock__gauge"><svg viewBox="0 0 100 56"><path d="M8 52a42 42 0 0 1 84 0" fill="none" stroke="#E5E8F2" stroke-width="10" stroke-linecap="round"/><path d="M8 52a42 42 0 0 1 <?php echo 0 === $i ? '70 -32' : '58 -38'; ?>" fill="none" stroke="#F74D0B" stroke-width="10" stroke-linecap="round"/></svg><b><?php echo esc_html( $g ); ?></b></div>
 					<?php endforeach; ?>
 				</div>
 				<div class="mock__bars"><?php foreach ( array( 30, 38, 34, 52, 58, 70, 92 ) as $h ) { echo '<span style="--h:' . (int) $h . '%"></span>'; } ?></div>
+				<?php endif; ?>
 			</div>
 			<?php
 			break;
