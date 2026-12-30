@@ -28,13 +28,13 @@ class HD_Why_Crowd extends HD_Widget {
 	/** Real markets with their location pages. */
 	public static function default_markets(): array {
 		return array(
-			array( 'name' => 'India', 'lat' => '28.61', 'lng' => '77.21', 'places' => "Delhi | /delhi/" ),
+			array( 'name' => 'USA', 'lat' => '39.50', 'lng' => '-98.35', 'places' => '' ),
+			array( 'name' => 'Canada', 'lat' => '43.65', 'lng' => '-79.38', 'places' => '' ),
+			array( 'name' => 'Australia', 'lat' => '-33.87', 'lng' => '151.21', 'places' => "Sydney | /sydney/\nMelbourne | /melbourne/\nBrisbane | /brisbane/\nAdelaide | /adelaide/\nPerth | /perth/" ),
 			array( 'name' => 'Singapore', 'lat' => '1.35', 'lng' => '103.82', 'places' => "Tampines | /tampines/\nBukit Batok | /bukit-batoks/\nJurong East | /jurong-east/\nWoodlands | /woodlands/\nAng Mo Kio | /ang-mo-kio/" ),
 			array( 'name' => 'UAE', 'lat' => '25.20', 'lng' => '55.27', 'places' => "Dubai | /dubai/\nAbu Dhabi | /abu-dhabi/\nSharjah | /sharjah/\nAjman | /ajman/\nAl Ain | /al-ain/" ),
-			array( 'name' => 'Australia', 'lat' => '-33.87', 'lng' => '151.21', 'places' => "Sydney | /sydney/\nMelbourne | /melbourne/\nBrisbane | /brisbane/\nAdelaide | /adelaide/\nPerth | /perth/" ),
 			array( 'name' => 'Malaysia', 'lat' => '3.14', 'lng' => '101.69', 'places' => '' ),
-			array( 'name' => 'China', 'lat' => '39.90', 'lng' => '116.40', 'places' => '' ),
-			array( 'name' => 'USA', 'lat' => '40.71', 'lng' => '-74.01', 'places' => '' ),
+			array( 'name' => 'India', 'lat' => '28.61', 'lng' => '77.21', 'places' => 'Delhi | /delhi/' ),
 		);
 	}
 
@@ -48,7 +48,7 @@ class HD_Why_Crowd extends HD_Widget {
 		$this->toggle( 'show_panel', __( 'Show panel', 'hiadigi' ) );
 		$this->text( 'g_label', __( 'Top label', 'hiadigi' ), __( 'Our presence', 'hiadigi' ) );
 		$this->text( 'g_big', __( 'Big text ({count} = number of markets)', 'hiadigi' ), __( '{count} countries', 'hiadigi' ) );
-		$this->textarea( 'g_sub', __( 'Text under the big text', 'hiadigi' ), __( 'One team in New Delhi, working with businesses in India, Singapore, the UAE, Australia, Malaysia, China and the USA.', 'hiadigi' ) );
+		$this->textarea( 'g_sub', __( 'Text under the big text', 'hiadigi' ), __( 'One team in New Delhi, working with businesses in the USA, Canada, Australia, Singapore, the UAE, Malaysia and India.', 'hiadigi' ) );
 		$this->text( 'g_hq', __( 'Office label', 'hiadigi' ), __( 'New Delhi · Office', 'hiadigi' ) );
 		$this->text( 'g_hq_lat', __( 'Office latitude', 'hiadigi' ), '28.61' );
 		$this->text( 'g_hq_lng', __( 'Office longitude', 'hiadigi' ), '77.21' );
@@ -58,7 +58,7 @@ class HD_Why_Crowd extends HD_Widget {
 		$r->add_control( 'lng', array( 'label' => __( 'Longitude', 'hiadigi' ), 'type' => Controls_Manager::TEXT ) );
 		$r->add_control( 'places', array( 'label' => __( 'Places ("Name | /link/", one per line)', 'hiadigi' ), 'type' => Controls_Manager::TEXTAREA ) );
 		$this->repeater( 'g_markets', __( 'Markets (pins with an arc from the office)', 'hiadigi' ), $r, self::default_markets(), '{{{ name }}}' );
-		$this->textarea( 'g_projects', __( 'Client project countries ("Country | lat | lng", one per line)', 'hiadigi' ), "Canada | 43.65 | -79.38\nNorway | 59.91 | 10.75" );
+		$this->textarea( 'g_projects', __( 'Client project countries ("Country | lat | lng", one per line)', 'hiadigi' ), "Norway | 59.91 | 10.75" );
 		$this->text( 'g_projects_label', __( 'Legend: client projects', 'hiadigi' ), __( 'Client projects', 'hiadigi' ) );
 		$this->text( 'g_markets_label', __( 'Legend: markets', 'hiadigi' ), __( 'Markets we serve', 'hiadigi' ) );
 		$this->end_controls_section();

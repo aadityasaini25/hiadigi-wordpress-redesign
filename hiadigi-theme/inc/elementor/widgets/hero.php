@@ -98,6 +98,7 @@ class HD_Hero extends HD_Widget {
 				</div>
 			</div>
 
+			<?php if ( ! empty( $s['stat_label'] ) || '' !== (string) $s['stat_value'] ) : ?>
 			<div class="container hero__foot">
 				<div class="hero__stat" data-reveal style="--d:.35s">
 					<?php if ( ! empty( $s['stat_label'] ) ) : ?>
@@ -108,6 +109,7 @@ class HD_Hero extends HD_Widget {
 					<?php endif; ?>
 				</div>
 			</div>
+			<?php endif; ?>
 		</section>
 		<?php
 	}

@@ -90,6 +90,13 @@ function hd_service_list(): array {
 			'desc'  => 'We use a well-planned method to top up the searches with the right keywords on your website, so your business is easy to find on Google, Bing and Yahoo.',
 			'items' => "On-page optimization\nOff-page optimization\nLink building\nWorldwide promotion",
 			'note'  => 'SEO packs from $250 / month',
+			// Home services card only (menu, FAQ and page titles keep the full name).
+			'card'  => array(
+				'title' => 'AI Search Engine Optimization',
+				'short' => 'AI SEO',
+				'desc'  => 'We optimise your website for Google and for AI search, like ChatGPT, Gemini and Google\'s AI Overviews, so your business is found and recommended wherever people search.',
+				'items' => "On-page and technical SEO\nContent that AI answers can cite\nLink building and brand mentions\nWorldwide promotion",
+			),
 		),
 		array(
 			'slug'  => 'google-ads',
@@ -177,6 +184,7 @@ function hd_form_shortcode( string $which = 'contact' ): string {
 function hd_block_services( array $over = array() ): array {
 	$rows = array();
 	foreach ( hd_service_list() as $s ) {
+		$s      = array_merge( $s, $s['card'] ?? array() );
 		$rows[] = array(
 			'title' => $s['title'],
 			'short' => $s['short'],
@@ -352,7 +360,6 @@ function hd_block_radar( array $over = array() ): array {
 		array( 'Gaeevents', 'Dubai', 3, 238, '' ),
 		array( 'Sariska Courtyard', 'India', 2, 258, '' ),
 		array( 'Pciservices', 'Canada', 4, 278, '' ),
-		array( 'China', '', 3, 298, 'yes' ),
 		array( 'Thethinktank', 'Dubai', 3, 320, '' ),
 		array( 'Hotelonlinegroup', 'Norway', 4, 342, '' ),
 	);
@@ -367,7 +374,7 @@ function hd_block_radar( array $over = array() ): array {
 				'chip'       => '(00) Clients',
 				'title'      => "50+ Brands,\n{One} Team.",
 				'text'       => 'We plan, design, build and promote brands for businesses in India and abroad.',
-				'meta'       => "50+ clients on board\nProjects in India, the UAE, Malaysia, Australia, Canada, Norway, the USA and China",
+				'meta'       => "50+ clients on board\nProjects in India, the UAE, Malaysia, Australia, Canada, Norway and the USA",
 				'ping_label' => 'On the radar:',
 				'rings'      => 'Delhi NCR, India, Asia & Gulf, Worldwide',
 				'points'     => hd_rows( $rows ),
@@ -433,9 +440,8 @@ function hd_layout_home(): array {
 				'btn2_link'   => hd_link( '#services' ),
 				'bg'          => hd_media( '2026/05/2.jpg' ),
 				'hint'        => 'Move to explore · click to send a ripple',
-				'stat_label'  => 'Clients on board',
-				'stat_value'  => '50',
-				'stat_suffix' => '+',
+				'stat_label'  => '',
+				'stat_value'  => '',
 				'chips'       => hd_rows( $chips ),
 				'note'        => "India · Singapore\nUAE · Australia",
 			)
@@ -718,49 +724,8 @@ function hd_contact_block( array $over = array() ): array {
 /* ------------------------------------------------------------------ */
 
 function hd_layout_about( array $p ): array {
-	$out = array(
-		hd_w(
-			'hd_page_hero',
-			array_merge(
-				array(
-					'layout'      => 'split',
-					'theme'       => 'light',
-					'crumbs'      => 'yes',
-					'chip'        => 'About HiaDigi',
-					'title'       => 'About {us}',
-					'xl'          => 'yes',
-					'subtitle'    => 'Your partner, not your vendor.',
-					'text'        => 'HiaDigi stands as a testament to the fusion of experience and innovation, driven by leaders Kirandeep Bhullar and Rohit Jaiswar.',
-					'facts'       => "Founded in 2017\nOffice in New Delhi\n21+ people\n50+ clients",
-					'visual_type' => 'none',
-				),
-				hd_hero_buttons()
-			)
-		),
-		hd_w(
-			'hd_team',
-			array(
-				'chip'      => 'Leadership',
-				'title'     => 'The people {behind} HiaDigi',
-				'title_tag' => 'h2',
-				'intro'     => '',
-				'people'    => hd_rows(
-					array(
-						array( 'name' => 'Kirandeep Bhullar', 'role' => 'Founder', 'bio' => 'In digital marketing since 2012; founded HiaDigi in 2017.', 'photo' => hd_media( '2023/12/KD-Website.png' ), 'tag' => 'Since 2012' ),
-						array( 'name' => 'Rohit Jaiswar', 'role' => 'COO', 'bio' => 'A decade of experience in digital marketing.', 'photo' => hd_media( '2025/01/Rohit-Jaiswar.png' ), 'tag' => '10+ years' ),
-					)
-				),
-			)
-		),
-	);
-	// Full bios and the closing section, as on the live page (photos are shown in the team cards).
-	foreach ( $p['sections'] as $i => $s ) {
-		if ( '' === trim( wp_strip_all_tags( $s['html'] ) ) ) {
-			continue;
-		}
-		$out[] = hd_w( 'hd_content', array( 'title' => $s['heading'], 'body' => $s['html'], 'layout' => 0 === $i % 2 ? 'split' : 'reverse', 'theme' => 'light', 'tight' => 'yes' ) );
-	}
-	return array_merge( $out, array( hd_block_numbers(), hd_block_process( array( 'sticky' => '' ) ), hd_block_reviews(), hd_block_cta() ) );
+	// One widget holds the hero, story + timeline, leadership, values and service index (content from the live page).
+	return array( hd_w( 'hd_about', array() ), hd_block_reviews(), hd_block_cta() );
 }
 
 function hd_layout_contacts( array $p ): array {
@@ -894,7 +859,7 @@ function hd_layouts(): array {
 			continue;
 		}
 		$out[ $slug ] = array(
-			'header' => 'our-portfolio' === $slug ? 'dark' : 'light',
+			'header' => in_array( $slug, array( 'our-portfolio', 'about-us' ), true ) ? 'dark' : 'light',
 			'build'  => $build,
 			'data'   => $p,
 		);

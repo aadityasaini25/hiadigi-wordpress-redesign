@@ -74,7 +74,7 @@ if ( $hd_phone ) {
 		<?php endif; ?>
 
 		<div class="footer__bottom">
-			<p class="footer__copy mono">&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . $hd_legal ); ?></p>
+			<p class="footer__copy mono">&copy; <?php echo esc_html( max( 2027, (int) gmdate( 'Y' ) ) . ' ' . $hd_legal ); ?></p>
 			<?php echo hd_footer_menu( 'footer_legal', 'footer__legal' ); // phpcs:ignore ?>
 			<div class="footer__end">
 				<?php if ( hd_socials() ) : ?>

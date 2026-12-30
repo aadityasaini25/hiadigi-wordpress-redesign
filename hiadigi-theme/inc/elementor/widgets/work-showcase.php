@@ -135,8 +135,9 @@ class HD_Work_Showcase extends HD_Widget {
 		$posts = 'yes' === ( $s['show_index'] ?? '' ) ? get_posts( $args ) : array();
 		$this->open( 'sec sec--work', 'dark' );
 		echo '<div class="container">';
-		$this->render_head( $s, 'ghost' );
 		$screens = 'yes' === ( $s['show_screens'] ?? 'yes' ) ? array_values( array_filter( (array) ( $s['screens'] ?? array() ), static function ( $r ) { return ! empty( $r['image']['url'] ) || ! empty( $r['image']['id'] ); } ) ) : array();
+		// With the phone strip, the "All projects" button sits under the phones instead of in the heading.
+		$this->render_head( $screens ? array_merge( $s, array( 'btn_label' => '' ) ) : $s, 'ghost' );
 		if ( $screens ) {
 			echo '</div>';
 			echo '<div class="phones" data-reveal="fade" style="--n:' . count( $screens ) . '"><div class="phones__track">';
@@ -149,6 +150,10 @@ class HD_Work_Showcase extends HD_Widget {
 			}
 			echo '</div></div>';
 			echo '<div class="container">';
+			$more = hd_el_button( $s['btn_label'] ?? '', $s['btn_link'] ?? '', 'ghost' );
+			if ( $more ) {
+				echo '<div class="work__more" data-reveal>' . $more . '</div>'; // phpcs:ignore
+			}
 		}
 		if ( ! $posts ) {
 			if ( 'yes' === ( $s['show_index'] ?? '' ) ) {
