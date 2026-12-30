@@ -385,18 +385,23 @@ a.tag:hover { background: var(--accent); color: var(--ink); box-shadow: none; }
 .js [data-reveal] .h-hero mark.hl, .js .h-hero[data-reveal] mark.hl, .js .h-display[data-reveal] mark.hl, .js [data-reveal] .h2 mark.hl, .js .h2[data-reveal] mark.hl { background-size: 0 80%; background-position: 0 72%; }
 .js .is-in .h-hero mark.hl, .js .h-hero.is-in mark.hl, .js .h-display.is-in mark.hl, .js .is-in .h2 mark.hl, .js .h2.is-in mark.hl { background-size: 100% 80%; }
 .js .hero[data-theme] .hero__title mark.hl { background-color: transparent; background-image: linear-gradient(var(--accent), var(--accent)); }
-/* Hero polish: key words lit in a warm gradient (no orange block), white primary button, clearer glass button. */
+/* Hero polish: key words lit in a warm gradient (client pick), words rise in one by one, the gradient then drifts slowly. */
 .hero .hero__title mark.hl, .js .hero[data-theme] .hero__title mark.hl, .js .hero[data-theme] .hero__title.is-in mark.hl {
 	padding: 0; color: transparent; background-color: transparent;
 	background-image: linear-gradient(100deg, #FFD6C2 0%, #FF9A66 30%, #F74D0B 58%, #FF9A66 80%, #FFD6C2 100%);
 	background-size: 220% 100%; background-position: 0 50%; background-repeat: no-repeat;
 	-webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone;
-	text-shadow: none; filter: drop-shadow(0 6px 22px rgba(247, 77, 11, .28));
+	text-shadow: none; filter: drop-shadow(0 6px 22px rgba(247, 77, 11, .28)); animation: none;
 }
+.hero__title .hw { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .02em .16em; margin: -.06em -.02em -.16em; }
+.hero__title .hw__i { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
-	.js .hero[data-theme] .hero__title.is-in mark.hl { animation: hero-sheen 2.4s var(--ease) .5s both; }
+	.js .hero__title[data-words] { opacity: 1; transform: none; }
+	.js .hero__title[data-words] .hw__i { transform: translateY(110%); transition: transform 1s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 75ms + .15s); }
+	.js .hero__title[data-words].is-in .hw__i { transform: none; }
+	.js .hero[data-theme] .hero__title.is-in mark.hl { animation: hero-flow 7s ease-in-out 1.4s infinite alternate; }
 }
-@keyframes hero-sheen { from { background-position: 100% 50%; } to { background-position: 0 50%; } }
+@keyframes hero-flow { from { background-position: 0 50%; } to { background-position: 100% 50%; } }
 .hero__bg--video .hero__shade { background: linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .05)), radial-gradient(62% 48% at 50% 50%, rgba(7, 15, 48, .62), rgba(7, 15, 48, .34)), linear-gradient(180deg, rgba(7, 15, 48, .5) 0%, rgba(7, 15, 48, .08) 26%, rgba(7, 15, 48, .08) 62%, rgba(7, 15, 48, .8) 100%); } /* + 5% black over the whole video */
 .hero__title { text-shadow: 0 2px 30px rgba(7, 15, 48, .35); }
 .hero__actions .btn--accent { background: #fff; color: var(--ink); box-shadow: 0 0 0 6px rgba(255, 255, 255, .14), 0 22px 44px -20px rgba(0, 0, 0, .7); }

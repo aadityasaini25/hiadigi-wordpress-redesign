@@ -244,6 +244,38 @@
 
 	/* ---------- Hero: cursor ring + click ripples ---------- */
 	/* ---------- Hero background video: pick the file, play only while visible ---------- */
+	/* ---------- Hero title: wrap each word (highlighted words stay whole) for a staggered rise ---------- */
+	function initHeroWords() {
+		var t = document.querySelector('.hero__title');
+		if (!t || t.hasAttribute('data-words')) { return; }
+		t.setAttribute('data-words', '');
+		var i = 0;
+		function wrap(node) {
+			var outer = document.createElement('span'), inner = document.createElement('span');
+			outer.className = 'hw'; inner.className = 'hw__i';
+			inner.style.setProperty('--i', i++);
+			outer.appendChild(inner);
+			return { outer: outer, inner: inner };
+		}
+		Array.prototype.slice.call(t.childNodes).forEach(function (n) {
+			if (n.nodeType === 3) {
+				var frag = document.createDocumentFragment();
+				n.textContent.split(/(\s+)/).forEach(function (part) {
+					if (!part) { return; }
+					if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+					var w = wrap(); w.inner.textContent = part; frag.appendChild(w.outer);
+				});
+				t.replaceChild(frag, n);
+			} else if (n.nodeType === 1 && n.tagName !== 'BR') {
+				var w = wrap(); t.replaceChild(w.outer, n); w.inner.appendChild(n);
+			}
+		});
+		// Paint the words in their start position first, then play the rise.
+		t.classList.remove('is-in');
+		void t.offsetWidth;
+		requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('is-in'); }); });
+	}
+
 	function initHeroVideo() {
 		$$('[data-hero-video]').forEach(function (v) {
 			if (!once(v, 'hvid')) { return; }
@@ -837,6 +869,7 @@
 		initMobileMenu();
 		initReveal();
 		initHero();
+		initHeroWords();
 		initHeroVideo();
 		initRadar();
 		initGlobe();
