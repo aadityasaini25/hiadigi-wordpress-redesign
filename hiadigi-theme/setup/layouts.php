@@ -614,7 +614,67 @@ function hd_hero_buttons(): array {
 	);
 }
 
+/** Turn imported page sections into the simple row format used by hd_service_page. */
+function hd_sections_to_rows( array $page ): string {
+	$title = trim( (string) ( $page['h1'] ?: $page['title'] ) );
+	$lines = array();
+	foreach ( $page['sections'] as $sec ) {
+		$head = trim( html_entity_decode( (string) $sec['heading'], ENT_QUOTES ) );
+		$html = (string) $sec['html'];
+		if ( '' === trim( strip_tags( $html ) ) || 0 === strcasecmp( $head, $title ) ) {
+			continue;
+		}
+		// a heading that ends in ":" introduces a list, so it stays inside the previous row
+		$lines[] = ( $lines && ':' === substr( $head, -1 ) ? '' : '## ' ) . preg_replace( '/\bHiadigi\b|\bHIADIGI\b/', 'HiaDigi', '' !== $head ? $head : $title );
+		// links out, bold kept as **…**, list items and paragraphs split onto their own lines
+		$html = preg_replace( '#<a\b[^>]*>(.*?)</a>#is', '$1', $html );
+		$html = preg_replace( '#</strong>\s*<strong>#i', '', $html );
+		$html = preg_replace( '#<(strong|b)>\s*(.*?)\s*</\1>#is', ' **$2** ', $html );
+		$html = preg_replace( '#<li[^>]*>#i', "\n- ", $html );
+		$html = preg_replace( '#</(p|li|ul|ol|h\d)>|<br\s*/?>#i', "\n", $html );
+		$text = html_entity_decode( strip_tags( $html ), ENT_QUOTES );
+		foreach ( preg_split( '/\R/', $text ) as $ln ) {
+			$ln = trim( preg_replace( '/\s+/', ' ', $ln ) );
+			$ln = preg_replace( '/\s+([,.;:!?])/', '$1', $ln );
+			if ( '' === $ln || '-' === $ln ) {
+				continue;
+			}
+			$ln = preg_replace( '/\bHiadigi\b|\bHIADIGI\b/', 'HiaDigi', $ln );
+			// "**Title** – text" becomes a card
+			if ( preg_match( '/^\*\*(.+?)\*\*\s*[–—:-]\s*(.+)$/u', $ln, $m ) && mb_strlen( $m[1] ) < 60 ) {
+				$lines[] = '* ' . trim( $m[1], ' :' ) . ' | ' . $m[2];
+				continue;
+			}
+			$lines[] = $ln;
+		}
+	}
+	return implode( "\n", $lines );
+}
+
+/** Location pages in the simple pattern: text hero with the city photo, then rows. */
+function hd_location_simple( array $p ): array {
+	list( $parent, $parent_url ) = hd_location_parent( $p['slug'] );
+	$place = $p['h1'] ?: $p['title'];
+	$intro = trim( (string) ( $p['seo']['description'] ?? '' ) );
+	// imported descriptions are sometimes empty or written for another city
+	if ( '' === $intro || false === stripos( $intro, preg_replace( '/’s$/u', '', $place ) ) ) {
+		$intro = sprintf( 'SEO, Google Ads, websites and social media marketing for businesses in %s, from our team in New Delhi.', $place );
+	}
+	return array(
+		'label'             => $p['h1'] ?: $p['title'],
+		'title'             => $p['h1'] ?: $p['title'],
+		'intro'             => $intro,
+		'place'             => $p['slug'],
+		'crumb_parent'      => $parent,
+		'crumb_parent_link' => $parent_url,
+		'body'              => hd_sections_to_rows( $p ),
+	);
+}
+
 function hd_layout_location( array $p ): array {
+	if ( function_exists( 'hd_place_photo' ) && hd_place_photo( $p['slug'] ) ) {
+		return array( hd_w( 'hd_service_page', hd_location_simple( $p ) ), hd_block_reviews(), hd_block_cta( array( 'chip' => 'Free consultation' ) ) );
+	}
 	list( $parent, $parent_url ) = hd_location_parent( $p['slug'] );
 	$img                         = hd_first_image( $p );
 	$hero                        = hd_w(
@@ -643,7 +703,283 @@ function hd_layout_location( array $p ): array {
 	return array_merge( array( $hero ), $blocks, hd_image_row( $extra ), array( hd_block_reviews(), hd_block_cta( array( 'chip' => 'Free consultation' ) ) ) );
 }
 
+/** Simple service pages: text-only hero + one repeating row pattern (heading left, content right). */
+function hd_service_simple( string $slug ): array {
+	$data = array(
+		'search-engine-optimization' => array(
+			'label'      => 'SEO',
+			'title'      => 'Search Engine Optimization',
+			'intro'      => 'We use a well-planned method to top up the searches with the right keywords on your website, so your business is easy to find on Google, Bing and Yahoo.',
+			'included'   => "On-page optimization\nOff-page optimization\nLink building\nWorldwide promotion",
+			'price'      => 'SEO packs from $250 / month',
+			'price_note' => 'Prices in US dollars',
+			'body'       => implode(
+				"\n",
+				array(
+					'## Trusted SEO company',
+					'Designing an amazing website is one thing; generating leads from it is another. HiaDigi is one of the leading **search engine optimisation agencies**. We boost the ranking of your website and its visibility, using a well-planned method to top up the searches with the right keywords on your website.',
+					'As **search engine optimisation consultants**, we understand how to promote your business at the top of Google, Bing and Yahoo searches. To boost your visibility we use advanced link building techniques, including blogging, article submission, press releases and SEO content writing.',
+					'## How SEO helps your business',
+					'- Get found easily by your customers, ahead of your competitors',
+					'- Increase your brand awareness',
+					'- Increase the number of customers',
+					'- Boost your sales and profits',
+					'- Build your reputation',
+					'- Promote your business worldwide',
+					'- Strengthen your link building',
+					'## What our SEO service includes',
+					'* On-page optimization | We pay special attention to keywords, meta tags and content descriptions to improve your visibility.',
+					'* Off-page optimization | Submission of articles, press releases, blogs and the other promotional content your site needs.',
+					'* Local and global promotion | Local, global and location-targeted promotion to attract more visitors.',
+					'* Content and social promotion | Content marketing builds your credibility, and social media promotion keeps your customers involved.',
+					'## Our approach',
+					'Your first step online is a beautiful, professional website. Making it visible to your customers is the next, and that needs a website search engines understand. Our SEO team has the knowledge and experience to make your site SEO-friendly, with strategies that fit Google\'s algorithm and deliver organic results.',
+					'We believe leads are created through your website, so our trusted SEO services are offered on affordable packages. If you have a question, let\'s talk.',
+				)
+			),
+		),
+		'google-ads'                 => array(
+			'label'    => 'Google Ads',
+			'title'    => 'Google Ads',
+			'intro'    => 'Our PPC service provides a customised plan, precisely tailored to your business objectives and needs, with keywords chosen for conversions.',
+			'included' => "Keyword selection for conversions\nPPC account management\nConstant campaign tracking\nA plan tailored to your goals",
+			'body'     => implode(
+				"\n",
+				array(
+					'## Google pay‑per‑click advertising',
+					'PPC, or pay‑per‑click, is online advertising aimed at search engines: you pay only when someone clicks your ad. That makes it important to have an experienced **Google Ads** team handling every part of the programme.',
+					'At HiaDigi, our professionals help you run your PPC account efficiently. We build a customised plan, precisely tailored to your business objectives and needs.',
+					'## What our Google Ads service includes',
+					'* Keyword selection for conversions | We choose the keywords that bring excellent conversion rates, depending on your budget.',
+					'* PPC account management | Our experienced team sets up and runs your campaigns efficiently, from ads to bids.',
+					'* Constant campaign tracking | We watch your campaigns all the time, finding areas to improve and opportunities that cut costs and raise conversion rates.',
+					'* A plan tailored to you | Every account starts with a plan built around your business objectives, audience and budget.',
+					'## Results from a real campaign',
+					'One of the Google Ads accounts we manage, from 30 March to 28 December 2026.',
+					'+ 25.7k | Clicks | #D93025',
+					'+ 2.64k | Conversions | #F9AB00',
+					'+ AED 18.17 | Cost per conversion | #1A73E8',
+					'+ AED 47.9k | Ad spend | #188038',
+					'! img/services/google-ads-results.webp | Google Ads performance chart · 30 Mar – 28 Dec 2026',
+					'## Our approach',
+					'Our strategy is to give your business an instant impact. We manage your campaigns effectively, keep improving them, and help you get full returns on your investment. If you have a question, let\'s talk.',
+				)
+			),
+		),
+		'content-writing'            => array(
+			'label'    => 'Content Writing',
+			'title'    => 'Content Writing',
+			'intro'    => 'Compelling content for your visitors that follows SEO best practices, so it can be found and drives qualified visitors from search.',
+			'included' => "Optimised web content\nSEO articles and blog posts\nLanding pages\nE-commerce product and category descriptions",
+			'body'     => implode(
+				"\n",
+				array(
+					'## SEO content writing',
+					'SEO content writing is the art of creating compelling content for your visitors while following SEO best practices, so your content can be found and drives qualified visitors from search. It is a critical part of any digital marketing programme.',
+					'From your website to your sales pitch to your call to action, content is now everything. If your content is not optimised for search engines and does not rank, your customers will soon go to your competitors.',
+					'## What we write',
+					'- Optimised web content',
+					'- SEO articles',
+					'- Blog posts',
+					'- Guest posts',
+					'- Landing pages',
+					'- E-books',
+					'- News',
+					'- E-commerce product and category descriptions',
+					'- Product reviews',
+					'- Guides',
+					'## Why you will love our content',
+					'* High quality | Content that catches your readers\' attention and keeps it.',
+					'* Guaranteed originality | Everything is written from scratch and is unique.',
+					'* Value added | After a professional consultation, the content is refined to add value.',
+					'* SEO friendly | Written to SEO requirements, to boost your SEO score.',
+					'## Our approach',
+					'HiaDigi offers specialised **SEO content writing** that improves a website\'s rankings and brand identity. Our network of professional writers is skilled at creating copy that sells, and our process is simple: you talk to the writers clearly and directly.',
+					'We focus on **SEO copywriting**: optimised, keyword-specific content that helps secure top rankings, written simply, concisely and crisply. Our services are available worldwide, and we can also help if you need a resume written or a product rebranded.',
+					'Send us your website and we will review your current content quickly, and show you where better writing can help.',
+				)
+			),
+		),
+		'graphic-design'             => array(
+			'label'    => 'Graphic Design',
+			'title'    => 'Graphic Design',
+			'intro'    => 'Creative branding and design that improve your brand identity, marketing visuals and online presence.',
+			'included' => "Logo design\nWebsite graphics\nBrochures, flyers and banners\nInfographics and social media images",
+			'body'     => implode(
+				"\n",
+				array(
+					'## Design that builds your brand',
+					'Stunning graphics are among the first things your prospective and current customers notice about your brand, offline or online. Good **web graphic design** attracts prospects immediately and creates a strong brand picture.',
+					'Whether you are building a brand identity for your company or developing the one you already have, HiaDigi can help. Our design team is known for first-rate graphics that reflect your brand the right way.',
+					'## What we design',
+					'- Logos',
+					'- Website graphics',
+					'- Brochures',
+					'- Banners',
+					'- Flyers',
+					'- Infographics',
+					'- Social media images',
+					'- Mobile app graphics',
+					'## Recent work',
+					'A campaign we designed for Statement Suits, a modern tailoring brand: six posters, one consistent look.',
+					'! img/services/graphic-design-work.webp | Statement Suits · modern tailoring campaign',
+					'## Why work with us',
+					'* Innovative and eye-catching | Imaginative concepts that catch your customers\' attention quickly.',
+					'* Made for your audience | Every design keeps your target audience in mind, because each one appeals to different people.',
+					'* One clear message | Text, icons, pictures, colours and logos combined into a design that works at a single glance.',
+					'* Fair prices | Innovative, catchy logos and graphics at a very fair price.',
+					'## Our approach',
+					'As people say, a picture is worth a thousand words. Our designers create graphics that connect with your business goals and deliver your message visually, for your ads, your website, your social media and much more.',
+					'All we need is a brief. Our team will work on it until the design suits your needs.',
+				)
+			),
+		),
+		'website-development'        => array(
+			'label'    => 'Website Development',
+			'title'    => 'Website Development',
+			'intro'    => 'Websites that are pleasing to the eye and responsive enough to keep visitors interested, front end and back end.',
+			'included' => "WordPress development\nE-commerce stores\nB2B and B2C portals\nCMS websites",
+			'body'     => implode(
+				"\n",
+				array(
+					'## A website that represents your brand',
+					'Your business is judged by its website. It needs to be pleasing to the eye and responsive enough to keep visitors interested, and we build websites that do exactly that.',
+					'HiaDigi is a **web development company** working with clients in many countries, with deep experience building websites and web applications on different CMS platforms, always with digital marketing at their heart.',
+					'## What we build',
+					'* WordPress development | Ready-made themes or full customisation, built and looked after by our developers.',
+					'* E-commerce stores | User-friendly, versatile stores on all major e-commerce platforms, for small, medium and large businesses.',
+					'* B2B and B2C portals | Fully functional portals that help you streamline your supply chain processes.',
+					'* CMS websites | A custom CMS, so you can update and improve your website yourself.',
+					'* Web applications | Web apps that work well and get the right results, from simple tools to complex platforms.',
+					'* Front end and back end | From the pages your visitors see to a full back-end portal built around your requirements.',
+					'## Recent work',
+					'A 3D website for LSM AI, built with WebGL and scroll animation. The recordings below show the real site in motion: the camera flies through a 3D scene as you scroll, with animated text and interactive sections, on desktop and on mobile.',
+					'@ video/lsm-desktop.mp4 | video/lsm-mobile.mp4 | img/services/lsm-desktop.webp | img/services/lsm-mobile.webp | LSM AI · live 3D website, recorded on desktop and mobile',
+					'## Why a good website pays off',
+					'- Consistent brand building',
+					'- Clear statistics on how your website performs',
+					'- Stand out from competitors with engaging design',
+					'- Advertise across multiple pages',
+					'- Visible to customers 24/7',
+					'- A fast, robust website that improves your ROI',
+					'## Our approach',
+					'We combine proven project methods with clear project management to deliver end-to-end web development, from clean, efficient code to intuitive design.',
+					'Our team works with PHP, HTML5, CSS, ASP.NET, JSP, Joomla, Drupal, CodeIgniter, Ruby on Rails and Angular, with MS SQL, MySQL and Oracle databases.',
+				)
+			),
+		),
+		'social-media-marketing'     => array(
+			'label'    => 'Social Media Marketing',
+			'title'    => 'Social Media Marketing',
+			'intro'    => 'We help you build and manage your business on the top-performing social media channels and fill your funnel with leads.',
+			'included' => "Target audience definition\nCampaign optimisation\nProfile management",
+			'body'     => implode(
+				"\n",
+				array(
+					'## Social media that brings leads',
+					'Social networks keep people glued to their phones, tablets and computers, and they create huge opportunities to sell. Platforms like Facebook, Instagram, LinkedIn, X, Pinterest and Quora can bring a steady flow of traffic to your website and fill your sales funnel with leads.',
+					'HiaDigi is a **social media optimisation (SMO) agency** that helps you build and manage your business on the top-performing channels. Our in-house specialists look after your brand\'s presence and turn followers into prospective customers.',
+					'## Channels we manage',
+					'- Facebook',
+					'- Instagram',
+					'- LinkedIn',
+					'- X (Twitter)',
+					'- Pinterest',
+					'- Quora',
+					'## How we optimise your social media',
+					'* Define your target audience | We study your products and services, then define your audience by age, gender, location, interests and, where it matters, income.',
+					'* Reach the right people | Your promotions are shown to potential customers, not to everyone browsing the internet.',
+					'* Optimise every campaign | We review your past posts and campaigns and improve the next ones, post after post and campaign after campaign.',
+					'* Test what works | For new accounts we create several ad variations and test them early, so we quickly learn what works best for you.',
+					'## Recent work',
+					'Client work: the Instagram profile of Global Link Corporate Services, a business consultancy in Dubai.',
+					'% img/services/social-profile.webp | Global Link Corporate Services · Instagram',
+					'## Our approach',
+					'Social media users can be unpredictable, so we read the patterns in your results and focus on what works best for you. We adapt your profiles to the way each network works, to boost your visibility and bring you active leads that are easy to convert.',
+				)
+			),
+		),
+		'digital-flipbooks'          => array(
+			'label'    => 'Digital Flipbooks',
+			'title'    => 'Digital Flipbooks',
+			'intro'    => 'Professional flipbook design for brochures, catalogues and marketing materials: an interactive way to showcase your products online.',
+			'included' => "Brochures\nCatalogues\nMarketing materials\nInteractive, page-turning design",
+			'body'     => implode(
+				"\n",
+				array(
+					'## Interactive flipbooks for your business',
+					'We turn your brochures, catalogues and marketing materials into **interactive digital flipbooks**: an engaging way to showcase your products online.',
+					'Readers turn the pages just like a printed book, on any device, and your flipbook can be shared with a single link.',
+					'## What we design',
+					'- Brochures',
+					'- Catalogues',
+					'- Marketing materials',
+					'- Company and property presentations',
+					'## Why a flipbook',
+					'* Interactive | Page-turning that feels like a printed book and keeps readers looking longer.',
+					'* Rich content | Pages can include photos, icons, maps and video, not just text.',
+					'* Works everywhere | Readable on phones, tablets and computers, with no app to install.',
+					'* Easy to share | One link for email, WhatsApp, social media or your website.',
+					'## Recent work',
+					'A property flipbook we designed: a real-estate summary with key facts, icons, location highlights and an embedded video from the investment officer.',
+					'! img/services/flipbook-work.webp | Carlyle at Waters · property flipbook spread',
+					'Flip through three live examples below.',
+				)
+			),
+		),
+		'intelligent-automation-solutions' => array(
+			'label'    => 'Intelligent Automation',
+			'title'    => 'Intelligent Automation Solutions',
+			'intro'    => 'We integrate intelligent automation into the systems, websites and tools you already use, to reduce manual work and speed things up.',
+			'included' => "Automation inside your existing software\nClear, responsible use of AI\nLess repetitive manual work\nSecure data handling",
+			'body'     => implode(
+				"\n",
+				array(
+					'## Your partner in intelligent digital transformation',
+					'At HiaDigi, we help businesses improve how they operate by integrating **intelligent automation** into their existing systems, websites and tools.',
+					'We don\'t just build new solutions: we enhance what you already use with smart, AI-driven automation that reduces manual work, improves speed and increases overall efficiency.',
+					'## Clinics already using it',
+					'We have implemented AI systems for clinics in Delhi, including Gouri Clinic and Dr. Kasturia\'s Medical Centre, helping them streamline workflows, automate routine processes and improve both patient experience and internal productivity.',
+					'! img/services/automation-clients.webp | Dr. (Maj) Sharad Shrivastava, Gouri Clinic · Dr. Inder Kasturia, Kasturia Medical Centre',
+					'## What makes our automation different',
+					'- We make your current systems smarter and more efficient',
+					'- We integrate automation into your existing software and workflows',
+					'- We use AI in a clear and responsible way',
+					'- We focus on real business results, not just technology',
+					'- Our solutions fit your current setup',
+					'- We reduce repetitive manual work for your team',
+					'- We keep your data secure and protected',
+					'- We simplify complex processes so they are easier to manage',
+					'## How we automate your work',
+					'* Find the repetitive work | We identify the repetitive and time-consuming tasks in your workflow.',
+					'* Build into what you use | We add automation to your current systems, websites or platforms.',
+					'* Connect your tools | Different tools are connected so they work together automatically.',
+					'* Use AI where it helps | AI improves accuracy and decisions, from customer queries to data processing and operations.',
+					'## Our approach',
+					'We believe automation should be easy to adopt and clearly beneficial. Our team learns about your systems, then implements solutions that become part of your business, and supports you through planning, setup and maintenance.',
+					'Our aim is simple: **to help you save time, reduce manual effort and improve efficiency by making your existing systems smarter.**',
+				)
+			),
+		),
+	);
+	return $data[ $slug ] ?? array();
+}
+
 function hd_layout_service( array $p ): array {
+	$simple = hd_service_simple( $p['slug'] );
+	if ( $simple ) {
+		$out = array( hd_w( 'hd_service_page', $simple ) );
+		if ( $p['embeds'] ) {
+			$out[] = hd_w( 'hd_embeds', array( 'chip' => 'Live examples', 'title' => 'See our {flipbooks}', 'title_tag' => 'h2', 'intro' => '', 'urls' => implode( "\n", $p['embeds'] ), 'iframe_title' => 'Digital flipbook example' ) );
+		}
+		if ( 'search-engine-optimization' === $p['slug'] ) {
+			$out[] = hd_block_pricing( array( 'chip' => 'Pricing' ) );
+		}
+		$out[] = hd_block_process( array( 'chip' => 'How we work', 'sticky' => '' ) );
+		$out[] = hd_block_reviews();
+		$out[] = hd_block_cta( array( 'chip' => 'Free consultation' ) );
+		return $out;
+	}
 	$svc  = hd_service_by_slug( $p['slug'] );
 	$img  = hd_first_image( $p );
 	$hero = hd_w(

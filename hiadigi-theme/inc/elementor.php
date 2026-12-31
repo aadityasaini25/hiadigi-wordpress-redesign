@@ -29,6 +29,7 @@ function hd_widget_files(): array {
 		'HD_Team'           => 'team.php',
 		'HD_Embeds'         => 'embeds.php',
 		'HD_About'          => 'about.php',
+		'HD_Service_Page'   => 'service-page.php',
 		'HD_Image_Row'      => 'image-row.php',
 	);
 }
