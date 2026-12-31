@@ -90,7 +90,7 @@ class HD_Clients_Radar extends HD_Widget {
 					}
 					foreach ( $rings as $i => $label ) {
 						$rr = $R * ( $i + 1 ) / 4;
-						printf( '<text x="%.1f" y="%.1f" text-anchor="start">%s</text>', $c + cos( deg2rad( -44 ) ) * $rr + 6, $c + sin( deg2rad( -44 ) ) * $rr, esc_html( strtoupper( $label ) ) );
+						printf( '<text x="%.1f" y="%.1f" text-anchor="start">%s</text>', $c + 7, $c - $rr - 5, esc_html( strtoupper( $label ) ) ); // along the top axis
 					}
 					?>
 				</svg>
@@ -99,8 +99,8 @@ class HD_Clients_Radar extends HD_Widget {
 				<ul class="radar__pts">
 					<?php
 					foreach ( $pts as $p ) {
-						$ring  = max( 1, min( 4, (int) $p['ring'] ) );
-						$ang   = (int) $p['angle'] % 360;
+						$ring  = max( 1, min( 4, (float) $p['ring'] ) ); // decimals allowed (e.g. 1.35 sits between the two India rings)
+						$ang   = fmod( (float) $p['angle'], 360 );
 						$r     = 50 * ( $ring - .45 ) / 4;
 						$rad   = deg2rad( $ang - 90 );
 						$x     = 50 + cos( $rad ) * $r;
@@ -108,7 +108,7 @@ class HD_Clients_Radar extends HD_Widget {
 						$left  = $ang > 180 ? ' radar__pt--left' : '';
 						$mono  = 'yes' === ( $p['mono'] ?? '' ) ? ' radar__pt--mono' : '';
 						printf(
-							'<li class="radar__pt%s%s" style="--x:%.2f%%;--y:%.2f%%" data-angle="%d" data-ping="%s"><span class="radar__dot" aria-hidden="true"></span><span class="radar__name">%s</span>%s</li>',
+							'<li class="radar__pt%s%s" style="--x:%.2f%%;--y:%.2f%%" data-angle="%.1f" data-ping="%s"><span class="radar__dot" aria-hidden="true"></span><span class="radar__name">%s</span>%s</li>',
 							esc_attr( $left ),
 							esc_attr( $mono ),
 							$x,

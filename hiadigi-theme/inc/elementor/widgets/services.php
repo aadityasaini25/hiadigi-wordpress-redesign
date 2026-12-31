@@ -73,9 +73,9 @@ class HD_Services extends HD_Widget {
 		return '<div class="mock mock--tinted mock--writeflow" aria-hidden="true"><span class="showcase__tag mono"><span class="dot dot--accent"></span>' . esc_html__( 'Example article', 'hiadigi' ) . '</span><div class="ed"><div class="ed__top"><span class="ed__file"><span class="ed__doc"></span>keyword-guide.docx</span><span class="ed__saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' . esc_html__( 'Saved', 'hiadigi' ) . '</span></div><div class="ed__tools"><span class="ed__style">Normal text<i></i></span><span class="ed__sep"></span><b>B</b><em>I</em><u>U</u><span class="ed__sep"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".6" fill="currentColor"/><circle cx="4.5" cy="12" r=".6" fill="currentColor"/><circle cx="4.5" cy="18" r=".6" fill="currentColor"/></svg></div><div class="ed__page"><h4 class="ed__h1">' . esc_html__( 'How to choose the right keywords for a small business website', 'hiadigi' ) . '</h4><p>' . esc_html__( 'Most small businesses guess which words their customers type into Google. A better way is to start with the questions people already ask you on the phone, then check how often those phrases are searched.', 'hiadigi' ) . '</p><h5 class="ed__h2">' . esc_html__( 'Start with one keyphrase per page', 'hiadigi' ) . '</h5><p>' . esc_html__( 'Use your main', 'hiadigi' ) . ' <mark>' . esc_html__( 'small business keywords', 'hiadigi' ) . '</mark> ' . esc_html__( 'in the title and the first paragraph, and write the rest for people, not for search engines.', 'hiadigi' ) . '</p><p class="ed__last"><span class="ed__typed">' . esc_html__( 'Then measure what works.', 'hiadigi' ) . '</span><i class="ed__caret"></i></p></div></div><div class="ed__seo"><p class="ed__seo-head"><b>' . esc_html__( 'SEO analysis', 'hiadigi' ) . '</b><span>612 ' . esc_html__( 'words', 'hiadigi' ) . '</span></p><p class="ed__row"><span class="ed__ok"></span>' . esc_html__( 'Focus keyphrase in title', 'hiadigi' ) . '</p><p class="ed__row"><span class="ed__ok"></span>' . esc_html__( 'Readability: good', 'hiadigi' ) . '</p><p class="ed__row ed__row--opt"><span class="ed__ok"></span>' . esc_html__( 'Meta description: 148 characters', 'hiadigi' ) . '</p></div></div>';
 	}
 
-	/** Social Media: the client Instagram profile as a framed card with its handle. */
+	/** Social Media: the client's Instagram profile (mobile view) scrolling inside a phone. */
 	private function socialshot(): string {
-		return '<div class="mock mock--tinted mock--igshot"><span class="showcase__tag mono"><span class="dot dot--accent"></span>' . esc_html__( 'Client work · Instagram', 'hiadigi' ) . '</span><figure class="so__shot"><img src="' . esc_url( HD_URI . '/assets/img/services/social.webp' ) . '" alt="' . esc_attr__( 'Instagram profile of Global Link Corporate Services, Dubai', 'hiadigi' ) . '" width="1200" height="1200" loading="lazy" decoding="async"></figure><p class="so__handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg><span>@globallinkuae</span></p></div>';
+		return '<div class="mock mock--tinted mock--igshot"><span class="showcase__tag mono"><span class="dot dot--accent"></span>' . esc_html__( 'Client work · Instagram', 'hiadigi' ) . '</span><div class="so__phone"><span class="so__notch" aria-hidden="true"></span><div class="so__screen"><img src="' . esc_url( HD_URI . '/assets/img/services/social-profile.webp' ) . '" alt="' . esc_attr__( 'Instagram profile of Global Link Corporate Services, Dubai', 'hiadigi' ) . '" width="582" height="1435" loading="lazy" decoding="async"></div></div><p class="so__handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg><span>@globallinkuae</span></p></div>';
 	}
 
 	/** Card visual: the chosen image, else a theme image for this illustration type, else the illustration. */
@@ -87,7 +87,7 @@ class HD_Services extends HD_Widget {
 		if ( 'content' === $mock && empty( $it['image']['id'] ) && empty( $it['image']['url'] ) ) {
 			return $this->writeflow();
 		}
-		if ( 'social' === $mock && empty( $it['image']['id'] ) && empty( $it['image']['url'] ) && file_exists( HD_DIR . '/assets/img/services/social.webp' ) ) {
+		if ( 'social' === $mock && empty( $it['image']['id'] ) && empty( $it['image']['url'] ) && file_exists( HD_DIR . '/assets/img/services/social-profile.webp' ) ) {
 			return $this->socialshot();
 		}
 		if ( 'automation' === $mock && empty( $it['image']['id'] ) && empty( $it['image']['url'] ) ) {
@@ -119,7 +119,9 @@ class HD_Services extends HD_Widget {
 		$tone = array( 'social' => '#0C1014' );
 		$bg   = empty( $it['image']['id'] ) && empty( $it['image']['url'] ) && isset( $tone[ $mock ] ) ? ' style="background:' . $tone[ $mock ] . '"' : '';
 		// Images that already match the panel's shape fill it completely.
-		$cover = empty( $it['image']['id'] ) && empty( $it['image']['url'] ) && in_array( $mock, array( 'design', 'flipbook' ), true ) ? ' mock--cover' : '';
+		$cover = empty( $it['image']['id'] ) && empty( $it['image']['url'] ) && in_array( $mock, array( 'flipbook' ), true ) ? ' mock--cover' : '';
+		// The design collage keeps every poster whole (transparent margins show the panel colour).
+		$cover = empty( $it['image']['id'] ) && empty( $it['image']['url'] ) && 'design' === $mock ? ' mock--contain' : $cover;
 		return '<div class="mock mock--tinted mock--photo' . $cover . '"' . $bg . '>' . $img . '</div>';
 	}
 

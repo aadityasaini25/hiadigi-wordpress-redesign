@@ -350,18 +350,22 @@ function hd_block_cta( array $over = array() ): array {
 
 function hd_block_radar( array $over = array() ): array {
 	// Upper-right quadrant is left free for the ring labels.
-	$pts = array( // name, country, ring (2 India · 3 Asia & Gulf · 4 worldwide), angle, mono (country-only point)
-		array( 'Ozcoolers', 'Australia', 4, 105, '' ),
-		array( 'Digiwiz', 'India', 2, 128, '' ),
-		array( 'Traditional Wellness', 'Malaysia', 3, 150, '' ),
-		array( 'United States', '', 4, 168, 'yes' ),
-		array( 'Printouts', 'Dubai', 3, 192, '' ),
-		array( 'Moore Plumbing', 'Australia', 4, 218, '' ),
-		array( 'Gaeevents', 'Dubai', 3, 238, '' ),
-		array( 'Sariska Courtyard', 'India', 2, 258, '' ),
-		array( 'Pciservices', 'Canada', 4, 278, '' ),
-		array( 'Thethinktank', 'Dubai', 3, 320, '' ),
-		array( 'Hotelonlinegroup', 'Norway', 4, 342, '' ),
+	$pts = array( // name, country tag (shown once per country group), ring (2 India · 3 Asia & Gulf · 4 worldwide), angle, mono (country-only point)
+		array( 'Pciservices', 'Canada', 4, 40.9, '' ),
+		array( 'Think Teach Academy', 'Singapore', 3, 49.3, '' ),
+		array( 'LaundryLounge', 'India', 2, 80.1, '' ),
+		array( 'Digiwiz', '', 2, 102.9, '' ),
+		array( 'Sariska Courtyard', '', 2, 128.3, '' ),
+		array( 'Ganapathy Industries', '', 2, 165.3, '' ),
+		array( 'Traditional Wellness', 'Malaysia', 3, 165.3, '' ),
+		array( 'Hotelonlinegroup', 'Norway', 4, 340, '' ),
+		array( 'Globallink', 'Dubai', 3, 330.5, '' ),
+		array( 'Printouts', '', 3, 309, '' ),
+		array( 'Gaeevents', '', 3, 292.9, '' ),
+		array( 'Thethinktank', '', 3, 278.5, '' ),
+		array( 'Ozcoolers', 'Australia', 4, 230.8, '' ),
+		array( 'Moore Plumbing', '', 4, 216.4, '' ),
+		array( 'United States', '', 4, 192.1, 'yes' ),
 	);
 	$rows = array();
 	foreach ( $pts as $p ) {
@@ -374,7 +378,7 @@ function hd_block_radar( array $over = array() ): array {
 				'chip'       => '(00) Clients',
 				'title'      => "50+ Brands,\n{One} Team.",
 				'text'       => 'We plan, design, build and promote brands for businesses in India and abroad.',
-				'meta'       => "50+ clients on board\nProjects in India, the UAE, Malaysia, Australia, Canada, Norway and the USA",
+				'meta'       => "50+ clients on board\nProjects in India, the UAE, Singapore, Malaysia, Australia, Canada, Norway and the USA",
 				'ping_label' => 'On the radar:',
 				'rings'      => 'Delhi NCR, India, Asia & Gulf, Worldwide',
 				'points'     => hd_rows( $rows ),
