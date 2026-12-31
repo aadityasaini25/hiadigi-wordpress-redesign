@@ -1199,7 +1199,7 @@ function hd_layouts(): array {
 			continue;
 		}
 		$out[ $slug ] = array(
-			'header' => in_array( $slug, array( 'our-portfolio', 'about-us' ), true ) ? 'dark' : 'light',
+			'header' => in_array( $slug, array( 'our-portfolio', 'about-us' ), true ) || ( 'location' === $p['type'] && function_exists( 'hd_place_photo' ) && hd_place_photo( $slug ) ) ? 'dark' : 'light',
 			'build'  => $build,
 			'data'   => $p,
 		);

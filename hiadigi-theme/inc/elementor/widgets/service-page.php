@@ -123,19 +123,29 @@ class HD_Service_Page extends HD_Widget {
 		$o    = '';
 
 		/* hero: text left, "at a glance" card right */
-		$o .= '<section class="sp-hero' . ( $pl ? ' sp-hero--place' : '' ) . '" data-theme="light"><div class="container sp-hero__grid"><div class="sp-hero__text">';
+		$o .= '<section class="sp-hero' . ( $pl ? ' sp-hero--place' : '' ) . '" data-theme="' . ( $pl ? 'dark' : 'light' ) . '">';
+		if ( $pl && function_exists( 'hd_place_figure' ) ) {
+			// full-bleed city photo behind the hero text
+			$o .= '<div class="sp-hero__photo">' . hd_place_figure( $pl ) . '</div>';
+		}
+		$o .= '<div class="container sp-hero__grid"><div class="sp-hero__text">';
 		$o .= '<nav class="crumbs mono" aria-label="' . esc_attr__( 'Breadcrumb', 'hiadigi' ) . '"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'hiadigi' ) . '</a><span aria-hidden="true">/</span>' . ( $s['crumb_parent'] ? '<a href="' . esc_url( home_url( (string) $s['crumb_parent_link'] ) ) . '">' . esc_html( $s['crumb_parent'] ) . '</a><span aria-hidden="true">/</span>' : '' ) . '<span aria-current="page">' . esc_html( $s['label'] ?: $s['title'] ) . '</span></nav>';
-		$o .= '<h1 class="sp-hero__title" data-reveal>' . esc_html( $s['title'] ) . '</h1>';
+		if ( $pl ) {
+			// the place name types in, then a line types through the services offered there
+			$typed = array( 'SEO', 'Google Ads', 'Website development', 'Social media marketing' );
+			$o    .= '<h1 class="sp-hero__title" data-type>' . esc_html( $s['title'] ) . '</h1>';
+			$o    .= '<p class="sp-hero__typed" data-typed="' . esc_attr( implode( '|', $typed ) ) . '" aria-hidden="true"><span class="sp-hero__typed-txt">' . esc_html( $typed[0] ) . '</span><span class="tw-caret"></span><span class="sp-hero__typed-in"> ' . esc_html( sprintf( 'in %s', $s['title'] ) ) . '</span></p>';
+		} else {
+			$o .= '<h1 class="sp-hero__title" data-reveal>' . esc_html( $s['title'] ) . '</h1>';
+		}
 		if ( '' !== trim( (string) $s['intro'] ) ) {
 			$o .= '<p class="sp-hero__intro" data-reveal style="--d:.08s">' . self::inline( (string) $s['intro'] ) . '</p>';
 		}
 		$o .= '<div class="sp-hero__actions" data-reveal style="--d:.14s">'
-			. self::btn( __( 'Book a Free Consultation', 'hiadigi' ), home_url( '/free-consultation/' ), 'btn--dark', '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>' )
-			. self::btn( __( 'Talk with us', 'hiadigi' ), home_url( '/talk-with-us/' ), 'btn--ghost', '<path d="M7 17 17 7M8 7h9v9"/>' )
+			. self::btn( __( 'Book a Free Consultation', 'hiadigi' ), home_url( '/free-consultation/' ), $pl ? 'btn--accent' : 'btn--dark', '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>' )
+			. self::btn( __( 'Talk with us', 'hiadigi' ), home_url( '/talk-with-us/' ), $pl ? 'btn--glass' : 'btn--ghost', '<path d="M7 17 17 7M8 7h9v9"/>' )
 			. '</div></div>';
-		if ( $pl && function_exists( 'hd_place_figure' ) ) {
-			$o .= '<div class="sp-hero__photo" data-reveal="fade" style="--d:.15s">' . hd_place_figure( $pl ) . '</div>';
-		} elseif ( $inc || $s['price'] ) {
+		if ( ! $pl && ( $inc || $s['price'] ) ) {
 			$o .= '<aside class="sp-glance" data-reveal style="--d:.18s"><p class="sp-glance__label mono">' . esc_html__( 'At a glance', 'hiadigi' ) . '</p>';
 			if ( $inc ) {
 				$o .= '<ul class="sp-glance__list">';

@@ -245,6 +245,74 @@
 	/* ---------- Hero: cursor ring + click ripples ---------- */
 	/* ---------- Hero background video: pick the file, play only while visible ---------- */
 	/* ---------- Hero title: wrap each word (highlighted words stay whole) for a staggered rise ---------- */
+	/* Location heroes: scroll camera. The photo pushes in and drifts as the page scrolls. */
+	function initPlaceCamera() {
+		var hero = document.querySelector('.sp-hero--place');
+		if (!hero || reduce.matches) { return; }
+		var ticking = false;
+		function update() {
+			ticking = false;
+			var h = hero.offsetHeight || 1;
+			var p = Math.min(Math.max(window.scrollY / h, 0), 1);
+			hero.style.setProperty('--cam', p.toFixed(4));
+		}
+		window.addEventListener('scroll', function () {
+			if (!ticking) { ticking = true; requestAnimationFrame(update); }
+		}, { passive: true });
+		window.addEventListener('resize', update);
+		update();
+		hero.classList.add('has-cam');
+	}
+
+	/* Location heroes: the place name types in, then a line types through the services. */
+	function initTypeHero() {
+		var t = document.querySelector('.sp-hero__title[data-type]');
+		var line = document.querySelector('.sp-hero__typed');
+		if (!t || t.hasAttribute('data-typing') || reduce.matches) { return; }
+		t.setAttribute('data-typing', '');
+		var name = t.textContent, caret = document.createElement('span'), txt = document.createElement('span');
+		caret.className = 'tw-caret';
+		t.setAttribute('aria-label', name);
+		txt.setAttribute('aria-hidden', 'true');
+		t.textContent = '';
+		t.appendChild(txt); t.appendChild(caret);
+		var lineTxt = line && line.querySelector('.sp-hero__typed-txt');
+		var lineCaret = line && line.querySelector('.tw-caret');
+		var words = line ? line.getAttribute('data-typed').split('|') : [];
+		if (line) { lineTxt.textContent = ''; line.classList.add('is-waiting'); }
+		function type(el, str, speed, done) {
+			var i = 0;
+			(function step() {
+				el.textContent = str.slice(0, ++i);
+				if (i < str.length) { setTimeout(step, speed + Math.random() * speed * .6); } else if (done) { done(); }
+			})();
+		}
+		function erase(el, done) {
+			(function step() {
+				el.textContent = el.textContent.slice(0, -1);
+				if (el.textContent) { setTimeout(step, 32); } else { done(); }
+			})();
+		}
+		function cycle(k) {
+			type(lineTxt, words[k], 62, function () {
+				setTimeout(function () {
+					erase(lineTxt, function () { setTimeout(function () { cycle((k + 1) % words.length); }, 280); });
+				}, 2000);
+			});
+		}
+		setTimeout(function () {
+			type(txt, name, 105, function () {
+				if (!line) { return; }
+				setTimeout(function () {
+					caret.remove();
+					line.classList.remove('is-waiting');
+					lineCaret.classList.add('is-on');
+					cycle(0);
+				}, 500);
+			});
+		}, 350);
+	}
+
 	function initHeroWords() {
 		var t = document.querySelector('.hero__title');
 		if (!t || t.hasAttribute('data-words')) { return; }
@@ -870,6 +938,8 @@
 		initReveal();
 		initHero();
 		initHeroWords();
+		initTypeHero();
+		initPlaceCamera();
 		initHeroVideo();
 		initRadar();
 		initGlobe();
