@@ -854,7 +854,7 @@ function hd_service_simple( string $slug ): array {
 					'* Front end and back end | From the pages your visitors see to a full back-end portal built around your requirements.',
 					'## Recent work',
 					'A 3D website for LSM AI, built with WebGL and scroll animation. The recordings below show the real site in motion: the camera flies through a 3D scene as you scroll, with animated text and interactive sections, on desktop and on mobile.',
-					'@ video/lsm-desktop.mp4 | video/lsm-mobile.mp4 | img/services/lsm-desktop.webp | img/services/lsm-mobile.webp | LSM AI · live 3D website, recorded on desktop and mobile',
+					'@ video/lsm-desktop.mp4?v=2 | video/lsm-mobile.mp4?v=2 | img/services/lsm-desktop.webp | img/services/lsm-mobile.webp | LSM AI · live 3D website, recorded on desktop and mobile',
 					'## Why a good website pays off',
 					'- Consistent brand building',
 					'- Clear statistics on how your website performs',

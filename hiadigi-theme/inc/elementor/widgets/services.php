@@ -52,8 +52,8 @@ class HD_Services extends HD_Widget {
 		return '<div class="mock mock--tinted mock--showcase" data-showcase>'
 			. '<span class="showcase__tag mono"><span class="dot dot--accent dot--live" aria-hidden="true"></span>' . esc_html__( 'Live 3D website', 'hiadigi' ) . '</span>'
 			. '<div class="showcase__browser"><div class="showcase__bar" aria-hidden="true"><i></i><i></i><i></i><span class="showcase__url"></span></div>'
-			. '<video class="showcase__screen" muted loop playsinline preload="none" aria-label="' . esc_attr__( 'LSM AI website, desktop', 'hiadigi' ) . '" poster="' . esc_url( $i . 'lsm-desktop.webp' ) . '" data-src="' . esc_url( $v . 'lsm-desktop.mp4' ) . '"></video></div>'
-			. '<div class="showcase__phone"><video class="showcase__screen" muted loop playsinline preload="none" aria-label="' . esc_attr__( 'LSM AI website, phone', 'hiadigi' ) . '" poster="' . esc_url( $i . 'lsm-mobile.webp' ) . '" data-src="' . esc_url( $v . 'lsm-mobile.mp4' ) . '"></video></div>'
+			. '<video class="showcase__screen" muted loop playsinline preload="none" aria-label="' . esc_attr__( 'LSM AI website, desktop', 'hiadigi' ) . '" poster="' . esc_url( $i . 'lsm-desktop.webp' ) . '" data-src="' . esc_url( $v . 'lsm-desktop.mp4?v=2' ) . '"></video></div>'
+			. '<div class="showcase__phone"><video class="showcase__screen" muted loop playsinline preload="none" aria-label="' . esc_attr__( 'LSM AI website, phone', 'hiadigi' ) . '" poster="' . esc_url( $i . 'lsm-mobile.webp' ) . '" data-src="' . esc_url( $v . 'lsm-mobile.mp4?v=2' ) . '"></video></div>'
 			. '<p class="showcase__cap"><b>LSM AI</b><span class="mono">' . esc_html__( '3D · WebGL · Scroll animation', 'hiadigi' ) . '</span></p>'
 			. '</div>';
 	}
