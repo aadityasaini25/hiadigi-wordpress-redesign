@@ -249,7 +249,7 @@ function hd_block_process( array $over = array() ): array {
 					)
 				),
 				'note'   => 'We are your partner, not your vendor.',
-				'sticky' => 'yes',
+				'scroll_steps' => 'yes',
 			),
 			$over
 		)
@@ -975,7 +975,7 @@ function hd_layout_service( array $p ): array {
 		if ( 'search-engine-optimization' === $p['slug'] ) {
 			$out[] = hd_block_pricing( array( 'chip' => 'Pricing' ) );
 		}
-		$out[] = hd_block_process( array( 'chip' => 'How we work', 'sticky' => '' ) );
+		$out[] = hd_block_process( array( 'chip' => 'How we work', 'scroll_steps' => '' ) );
 		$out[] = hd_block_reviews();
 		$out[] = hd_block_cta( array( 'chip' => 'Free consultation' ) );
 		return $out;
@@ -1013,7 +1013,7 @@ function hd_layout_service( array $p ): array {
 	if ( 'search-engine-optimization' === $p['slug'] ) {
 		$out[] = hd_block_pricing( array( 'chip' => 'Pricing' ) );
 	}
-	$out[] = hd_block_process( array( 'chip' => 'How we work', 'sticky' => '' ) );
+	$out[] = hd_block_process( array( 'chip' => 'How we work', 'scroll_steps' => '' ) );
 	$out[] = hd_block_reviews();
 	if ( $p['has_form'] && hd_form_shortcode() ) {
 		$out[] = hd_contact_block( array( 'title_tag' => 'h2', 'crumbs' => '', 'chip' => 'Contact', 'title' => 'Have questions? {Get in touch}', 'anchor' => 'contact-form' ) );

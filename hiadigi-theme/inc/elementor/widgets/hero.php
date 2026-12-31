@@ -58,9 +58,11 @@ class HD_Hero extends HD_Widget {
 					<?php
 					$hd_vid_m  = (string) ( $s['video_mobile']['url'] ?? '' );
 					$hd_poster = (string) ( $s['video_poster']['url'] ?? '' );
+					// Phones get a 720p copy of the theme's own hero video (same footage, about 40% lighter).
+					$hd_vid_s = ( false !== strpos( $hd_vid, '/assets/video/hero-' ) && file_exists( HD_DIR . '/assets/video/hero-720.mp4' ) ) ? HD_URI . '/assets/video/hero-720.mp4' : '';
 					?>
 					<?php // Source is set by main.js (phone or desktop file; skipped for reduced motion / data saver), so the still frame shows first. ?>
-					<video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video data-src="<?php echo esc_url( $hd_vid ); ?>"<?php echo $hd_vid_m ? ' data-src-mobile="' . esc_url( $hd_vid_m ) . '"' : ''; ?><?php echo $hd_poster ? ' poster="' . esc_url( $hd_poster ) . '"' : ''; ?>></video>
+					<video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video data-src="<?php echo esc_url( $hd_vid ); ?>"<?php echo $hd_vid_m ? ' data-src-mobile="' . esc_url( $hd_vid_m ) . '"' : ''; ?><?php echo $hd_vid_s ? ' data-src-small="' . esc_url( $hd_vid_s ) . '"' : ''; ?><?php echo $hd_poster ? ' poster="' . esc_url( $hd_poster ) . '"' : ''; ?>></video>
 				<?php else : ?>
 					<?php echo hd_img( $s['bg'] ?? '', 'full', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => '', 'sizes' => '100vw' ) ); // phpcs:ignore ?>
 				<?php endif; ?>

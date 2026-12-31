@@ -352,7 +352,9 @@
 			// Screens up to ~1920 real pixels wide (phones, regular monitors) get the smaller file; Retina laptops and big screens the large one.
 			var px = Math.max(window.innerWidth, 1) * Math.min(window.devicePixelRatio || 1, 2);
 			var small = px <= 2000 && v.getAttribute('data-src-mobile');
-			v.src = small || v.getAttribute('data-src');
+			// Phones (up to ~1000 real pixels wide) get the 720p copy when there is one.
+			var tiny = px <= 1000 && v.getAttribute('data-src-small');
+			v.src = tiny || small || v.getAttribute('data-src');
 			v.muted = true;
 			function play() { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
 			if ('IntersectionObserver' in window) {

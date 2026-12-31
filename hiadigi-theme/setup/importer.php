@@ -357,7 +357,10 @@ final class HD_Setup {
 				$menu  = wp_get_nav_menu_object( $menu_id );
 				$log[] = "Menus: created “{$name}”.";
 			}
-			if ( empty( $locations[ $loc ] ) ) {
+			// WordPress carries the previous theme's menus over on activation, so a slot
+			// holding a menu that is not one of ours ("… · HiaDigi") gets ours instead.
+			$current = empty( $locations[ $loc ] ) ? null : wp_get_nav_menu_object( (int) $locations[ $loc ] );
+			if ( ! $current || false === strpos( $current->name, '· HiaDigi' ) ) {
 				$locations[ $loc ] = (int) $menu->term_id;
 			}
 		}

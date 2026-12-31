@@ -1,0 +1,2 @@
+# Setup files are only read by WordPress, never served.
+Require all denied

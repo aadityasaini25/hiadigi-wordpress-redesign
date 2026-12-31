@@ -37,7 +37,7 @@ class HD_Process extends HD_Widget {
 		$r->add_control( 'word', array( 'label' => __( 'Funnel word', 'hiadigi' ), 'type' => Controls_Manager::TEXT ) );
 		$this->repeater( 'steps', __( 'Steps (4 recommended)', 'hiadigi' ), $r, array(), '{{{ title }}}' );
 		$this->text( 'note', __( 'Note under funnel', 'hiadigi' ), '' );
-		$this->toggle( 'sticky', __( 'Advance steps on scroll (desktop)', 'hiadigi' ) );
+		$this->toggle( 'scroll_steps', __( 'Advance steps on scroll (desktop)', 'hiadigi' ) );
 		$this->end_controls_section();
 		$this->anchor_control();
 	}
@@ -46,7 +46,7 @@ class HD_Process extends HD_Widget {
 		$s     = $this->get_settings_for_display();
 		$steps = array_slice( (array) $s['steps'], 0, 6 );
 		$n     = count( $steps );
-		$this->open( 'sec sec--process' . ( 'yes' === $s['sticky'] ? ' is-sticky' : '' ), 'light', array( 'data-process' => '', 'style' => '--steps:' . max( 1, $n ) ) );
+		$this->open( 'sec sec--process' . ( 'yes' === ( $s['scroll_steps'] ?? '' ) ? ' is-sticky' : '' ), 'light', array( 'data-process' => '', 'style' => '--steps:' . max( 1, $n ) ) );
 		?>
 		<div class="process__sticky"><div class="container process">
 			<div class="process__text">
